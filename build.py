@@ -7,6 +7,8 @@ S=[s.split('|') for s in Path('services').read_text().splitlines()]
 C=[s.split('|') for s in Path('data').read_text().splitlines()]
 slug=lambda s:s.lower().replace(' ','-')
 city=lambda c:'locksmith-'+slug(c)+'-tx'
+answers={n:(q,a) for n,q,a in (l.split('|') for l in Path('answers.txt').read_text().splitlines())}
+assert set(answers)=={x[0] for x in S}
 P={}
 phone='(210) 550-6890'
 icon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 3h4l2 5-3 2q2 5 7 7l2-3 5 2v4C12 24 0 12 4 3Z"/></svg>'
@@ -26,9 +28,22 @@ for i,j,n,d,path in groups:
 cards+='</div></section>'
 def article(h,p):
  return f'<section><div class="article"><h2>{h}</h2><p>{p}</p></div></section>'
+def answer(q,a):
+ return f'<section class="answer"><div class="article"><h2>{q}</h2><p>{a}</p></div></section>'
+coverage='TX Lock &amp; Key LLC provides mobile locksmith service in Dallas, Fort Worth, Denton, Aubrey and San Antonio. For El Paso and Tyler, call ahead to confirm regional scheduling. The phone line is open 24/7. Arrival times depend on technician availability and your location.'
+basics={
+ '':('Where does TX Lock &amp; Key provide mobile service?',coverage),
+ 'service-areas':('Can a locksmith come to my ZIP code?',coverage+' Give dispatch your ZIP code and a nearby intersection to confirm the trip fee.'),
+ 'services':('Which locksmith service do I need?', 'If your keys are inside a locked car, request a <a href="@ROOT@car-lockout/">car unlock</a>. If you lost your only key, ask about <a href="@ROOT@car-key-replacement/">car key replacement</a>. If you moved into a home and want old keys to stop working, ask about <a href="@ROOT@lock-rekeying/">rekeying</a>.'),
+ 'about-us':('Who is TX Lock &amp; Key LLC?', 'TX Lock &amp; Key LLC is a mobile locksmith company serving Texas drivers, households and businesses. Our Texas license number is B31262601. Call (210) 550-6890 to confirm your <a href="@ROOT@service-areas/">service area</a>.'),
+ 'contact-us':('How do I get a locksmith quote by phone?', 'Call (210) 550-6890 with your location and the problem. Ask for the travel charge, labor, parts and any after-hours fee. For a lost car key, confirm whether the estimate includes both cutting and programming.')
+}
 def page(k,title,h,intro,body,faq=[],area='Texas',kind=''):
  label='24/7 dispatch · Texas' if area=='Texas' else area+', TX · Mobile service'
  other='<a class="textlink" href="@ROOT@services/">Our services ↓</a>' if k!='services' else '<a class="textlink" href="@ROOT@service-areas/">Find your city ↗</a>'
+ if k in basics:
+  block=answer(*basics[k])
+  body=body.replace(areas,block+areas) if not k else block+body
  content=f'<div class="hero {"inside" if k else ""}"><div><div class="tag">{label}</div><h1>{h}</h1><p>{intro}</p><div class="buttons">{call}{other}</div></div><img src="@ASSET@van.svg" width="720" height="510" fetchpriority="high" style="height:auto" alt="Illustration of a TX Lock &amp; Key mobile locksmith van against the Texas skyline"></div></main><div class="band"><div class="wrap row"><span>Texas licensed</span><span>24/7 phone line</span><span>Mobile service</span><span>On-site key cutting</span></div></div><div class="wrap">'+body
  faq=faq+[(f'How do I find a locksmith near me in {area}?','Call '+phone+' with your ZIP code and nearest cross street. Ask dispatch to confirm coverage, arrival time and the service call fee before you book.')]
  content+='<section><div class="article"><h2>Common questions</h2>'+''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q,a in faq)+'</div></section>'+(reviews if not k else '')+'</div>'
@@ -51,14 +66,14 @@ for c,p,a,s in C:
  focus,q1,a1,q2,a2,ids=local[c]
  details=article('Where to meet in '+c,p+'</p><p>'+a)
  choices=links('Locksmith services in '+c,[service_link(i) for i in ids.split(',')])
- intro=focus+'. Call to confirm '+('regional scheduling' if c in ['El Paso','Tyler'] else 'availability')+' and the cost of a visit to your ZIP code.'
- page(city(c),'Locksmith in '+c+', TX | Mobile Service','Locksmith in '+c+', TX',intro,choices+details+cards,[(q1,a1),(q2,a2)],area=c)
+ intro='TX Lock &amp; Key LLC offers '+focus[0].lower()+focus[1:]+'. Call to confirm '+('regional scheduling' if c in ['El Paso','Tyler'] else 'availability')+' and the cost of a visit to your ZIP code.'
+ page(city(c),'Locksmith in '+c+', TX | Mobile Service','Locksmith in '+c+', TX',intro,answer(q1,a1)+choices+details+cards,[(q2,a2)],area=c)
 for idx,(n,d,p,q,a,w) in enumerate(S):
  i,j,g,*_=next(x for x in groups if x[0]<=idx<x[1])
  issue,advice,price,target=guides[idx]
  path,name=service_link(target)
  related=links('More '+g.lower()+' services',[service_link(x) for x in range(i,j) if x!=idx and x!=int(target)])
- guide=article(issue,advice+f' <a href="@ROOT@{path}/">{name} details ↗</a>')
+ guide=answer(*answers[n])+article(issue,advice+f' <a href="@ROOT@{path}/">{name} details ↗</a>')
  guide+=article('What affects the quote?',price+' <a href="@ROOT@contact-us/">Contact dispatch ↗</a>')
  page(slug(n),n+' in Texas',n,p,guide+related+areas,[(q,a)],kind=n)
 (T/'pages.json').write_text(json.dumps(P,ensure_ascii=False,indent=1))

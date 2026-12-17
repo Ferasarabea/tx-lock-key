@@ -17,6 +17,7 @@ class Check(HTMLParser):
 for k,v in P.items():
  file=Path('docs')/k/'index.html'
  h=file.read_text()
+ assert h.count('<section class="answer">')==1
  assert h.count('<h1>')==1 and 'locksmith near me' in h.lower() and 'tel:+12105506890' in v['body']
  assert '@ROOT@' not in h and '@ASSET@' not in h
  Check().feed(h)
@@ -28,7 +29,7 @@ for k,p in P.items():
  assert 'texaslockkey.com' not in h and 'noindex' not in h.lower()
  assert ('aria-label="Breadcrumb"' in h)==bool(k)
  assert len(p['description'])<=165 and len(p['title'])<=72
- assert p['area']=='Texas' or h.count('<details>')>=3
+ assert p['area']=='Texas' or h.count('<details>')>=2
  assert h.count('href="tel:+12105506890"')==4 and h.count('Call (210) 550-6890')>=4
  assert 'class="btn mobile" href="tel:+12105506890"' in h
  assert h.count(MAP)==int(not k) and h.count('<blockquote>')==(0 if k else 3)

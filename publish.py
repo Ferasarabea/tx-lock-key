@@ -16,11 +16,11 @@ def url(k):return base+'/'+(k+'/' if k else '')
 for k,p in P.items():
  target=url(k)
  urls.append(target)
- graph=[biz]
  service=p['service']
  city=p['area']!='Texas'
+ graph=[biz,{'@type':'WebPage','@id':target+'#page','url':target,'name':p['title'],'description':html.unescape(p['description']),'inLanguage':'en-US','publisher':{'@id':biz['@id']},'mainEntity':{'@id':target+'#service' if service or city else biz['@id']}}]
  if service or city:
-  graph.append({'@type':'Service','name':p['title'].split(' | ')[0],'serviceType':service or 'Mobile locksmith','areaServed':p['area']+(', TX' if city else ''),'provider':{'@id':biz['@id']},'url':target})
+  graph.append({'@type':'Service','@id':target+'#service','name':p['title'].split(' | ')[0],'serviceType':service or 'Mobile locksmith','areaServed':p['area']+(', TX' if city else ''),'provider':{'@id':biz['@id']},'url':target})
  if k:
   path=['']+(['services'] if service else ['service-areas'] if city else [])+[k]
   graph.append({'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','name':P[x]['title'].split(' | ')[0] if x else 'Home','position':i,'item':url(x)} for i,x in enumerate(path,1)]})
@@ -39,3 +39,14 @@ for k,p in P.items():
 (out/'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: '+base+'/sitemap.xml\n')
 (out/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join('<url><loc>'+u+'</loc></url>\n' for u in urls)+'</urlset>')
 print('Verified',len(urls),'production pages with canonical URLs and structured data')
+from urllib.robotparser import RobotFileParser
+policy=RobotFileParser()
+policy.parse((out/'robots.txt').read_text().splitlines())
+for u in urls:
+ for crawler in ('Googlebot','Bingbot','OAI-SearchBot'):
+  assert policy.can_fetch(crawler,u)
+ h=(out/u[len(base)+1:]/'index.html').read_text()
+ objects=json.loads(h.split('application/ld+json">')[1].split('</script>')[0])['@graph']
+ assert objects[1]['mainEntity']['@id'] in {o.get('@id') for o in objects}
+ assert h.count('<section class="answer">')==1
+print('All answer sections, entity references and search crawler rules passed.')
