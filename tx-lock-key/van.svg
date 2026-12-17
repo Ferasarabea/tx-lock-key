@@ -1,0 +1,29 @@
+<svg viewBox="0 0 720 510" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="sun" x2="0" y2="1"><stop stop-color="#ffbf54"/><stop offset="1" stop-color="#ff572b"/></linearGradient>
+<pattern id="win" width="11" height="14" patternUnits="userSpaceOnUse"><path fill="#fdf0cf" d="M2 2h4v9H2z"/></pattern>
+<g id="wheel" stroke="#101f32" stroke-width="6"><circle r="45" fill="#26394c"/><circle r="29" fill="#fff8e7"/><circle r="18" fill="none" stroke-dasharray="6 8"/><circle r="6" fill="#b6c5c7"/></g>
+</defs>
+<circle cx="390" cy="243" r="221" fill="url(#sun)"/>
+<path fill="#fff8e7" d="M34 163h240l-71-6q-12-30-42-18-38-55-76 0-21-5-28 15zm431-60h220l-53-8q-11-23-32-16-29-46-58 0-23-6-32 16zM40 190h228v4H40zm446-63h165v5H486z"/>
+<path d="M38 358v-88h40v-41h53v37h36V160l26-31 26 31v84h32v-57h46v26h27V115h10V97h15V71h4v26h15v18h11v102h32V151h51v89h48v-45h52v60h40v-33h34v54h50v93Z" fill="#b85637"/>
+<path d="M177 212v-49l16-18 16 18v49zm156 29V124h36v117zm86-17v-62h36v62zm101 53v-71h36v71z" fill="url(#win)"/>
+<g fill="#183146"><path d="M0 422q33-46 82-51V258h42v49h45v-87h60v45h48V164h41v99h86v-76h37v69h33v-37h67v63h35V164h13v136h72v76q40 9 59 46z"/><circle cx="582" cy="156" r="34"/><path stroke="#183146" stroke-width="4" d="M582 148V94"/></g>
+<path fill="url(#win)" d="M90 268h27v35H90zm90-39h42v40h-42zm104-58h27v69h-27zm126 23h25v55h-25zm72 35h50v40h-50zm74-75a26 26 0 1 0 52 0 26 26 0 1 0-52 0"/>
+<g fill="none" stroke="#142539" stroke-width="4" stroke-linecap="round"><path d="M228 85q14-4 22 8 5-14 22-16m-5-23q12-3 17 6 4-9 15-11M97 434h552m-106 24h120m-569 4h85"/></g>
+<ellipse cx="357" cy="451" rx="269" ry="15" fill="#142539"/>
+<g stroke="#102337" stroke-width="6" stroke-linejoin="round">
+<path fill="#fffdf1" d="M74 413l6-149q0-26 23-27l321-10q51-2 70 26l56 76 66 17q22 6 23 31l2 46-27 9H98z"/>
+<path fill="#e54a24" stroke="none" d="M79 363h289l56-38h66l-79 59H78z"/>
+<path fill="#193248" d="M74 390h356l46-32h55l-51 43h156v25H73z"/>
+<path fill="#26455a" d="M404 255h54q13 0 23 14l41 61H404z"/>
+<path fill="#689097" stroke="none" d="M409 259h32l44 68h-32zm43 0h9l44 68h-9z"/>
+<path fill="#142538" d="M486 310h28q6 0 6 7v21h-26zM592 373h47v29h-29z"/>
+<path fill="#ffc34b" d="M556 355l34 4 8 21h-30zM79 304h14v40H77z"/>
+<path stroke-width="2" fill="none" d="M387 234v177h92l28-49v-19M117 249v109h254V247z"/>
+<path d="M405 348h20m-97 23h22"/>
+<rect x="609" y="407" width="43" height="22" rx="6" fill="#bccbd0"/>
+</g>
+<use href="#wheel" x="176" y="420"/><use href="#wheel" x="550" y="420"/>
+<g fill="#102337" font-family="Arial,sans-serif" font-weight="900" text-anchor="middle"><text x="243" y="311" font-size="33" letter-spacing="-1.6" textLength="231" lengthAdjust="spacingAndGlyphs"><tspan fill="#e54a24">TX</tspan> LOCK &amp; KEY</text><text x="244" y="336" font-size="13" letter-spacing="3">MOBILE LOCKSMITH</text></g>
+</svg>

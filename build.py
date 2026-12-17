@@ -1,0 +1,71 @@
+from pathlib import Path
+import json,csv,html
+T=Path('tx-lock-key')
+D=Path('docs')
+S=[s.split('|') for s in Path('services').read_text().splitlines()]
+C=[s.split('|') for s in Path('data').read_text().splitlines()]
+slug=lambda s:s.lower().replace(' ','-')
+city=lambda c:'locksmith-'+slug(c)+'-tx'
+P={}
+phone='(210) 550-6890'
+icon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 3h4l2 5-3 2q2 5 7 7l2-3 5 2v4C12 24 0 12 4 3Z"/></svg>'
+call='<a class="btn" href="tel:+12105506890">'+icon+phone+'</a>'
+nav=''.join(f'<a href="@ROOT@{k}/">{v}</a>' for k,v in [('services','Services'),('service-areas','Service areas'),('about-us','About us'),('contact-us','Contact')])
+header=(T/'header.html').read_text().replace('@NAV@',nav).replace('@CALL@',call)
+footer=(T/'footer.html').read_text().replace('@PHONE@',call).replace('</footer>',call.replace('class="btn"','class="btn mobile"')+'</footer>')
+(T/'top.html').write_text(header)
+(T/'bottom.html').write_text(footer)
+def links(title,L):
+ return '<section><h2>'+title+'</h2><div class="links">'+''.join(f'<a href="@ROOT@{k}/">{v}<b>↗</b></a>' for k,v in L)+'</div></section>'
+areas=links('Find a locksmith by city',[(city(c),c+', TX') for c,*_ in C])
+groups=[(0,8,'Automotive','Unlock a car, cut a spare or replace a lost fob.','M4 13l4-9h16l4 9M3 13h26v12H3zM7 18h4m10 0h4M6 25v4m20-4v4'),(8,16,'Residential','Get back inside or change who has a key.','M2 15L16 3l14 12M6 12v17h20V12M13 29V18h6v11'),(16,23,'Commercial','Manage access to offices and storefronts.','M4 29V4h17v25M21 12h7v17M2 29h28M9 10h2m4 0h2m-8 6h2m4 0h2m-6 13v-6h4v6'),(23,26,'Emergency','Call for urgent entry or a damaged lock.','M3 27h26M6 24v-7a10 10 0 0 1 20 0v7ZM16 1v2M3 5l3 3m20 0 3-3M11 18q0-5 5-6')]
+cards='<section><div class="eyebrow">Our services</div><div class="top"><h2>What do you need?</h2><a class="textlink" href="@ROOT@services/">All services ↗</a></div><div class="grid">'
+for i,j,n,d,path in groups:
+ cards+=f'<a href="@ROOT@{slug(S[i][0])}/"><b>↗</b><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><circle cx="16" cy="16" r="13" fill="#ffbd59" stroke="none"/><path d="{path}"/></svg><h3>{n}</h3><p>{d}</p></a>'
+cards+='</div></section>'
+def article(h,p):
+ return f'<section><div class="article"><h2>{h}</h2><p>{p}</p></div></section>'
+def page(k,title,h,intro,body,faq=[],area='Texas',kind=''):
+ label='24/7 dispatch · Texas' if area=='Texas' else area+', TX · Mobile service'
+ other='<a class="textlink" href="@ROOT@services/">Our services ↓</a>' if k!='services' else '<a class="textlink" href="@ROOT@service-areas/">Find your city ↗</a>'
+ content=f'<div class="hero {"inside" if k else ""}"><div><div class="tag">{label}</div><h1>{h}</h1><p>{intro}</p><div class="buttons">{call}{other}</div></div><img src="@ASSET@van.svg" width="720" style="height:auto" alt="Illustration of a TX Lock &amp; Key mobile locksmith van against the Texas skyline"></div></main><div class="band"><div class="wrap row"><span>Texas licensed</span><span>24/7 phone line</span><span>Mobile service</span><span>On-site key cutting</span></div></div><div class="wrap">'+body
+ faq=faq+[(f'How do I find a locksmith near me in {area}?','Call '+phone+' with your ZIP code and nearest cross street. Ask dispatch to confirm coverage, arrival time and the service call fee before you book.')]
+ content+='<section><div class="article"><h2>Common questions</h2>'+''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q,a in faq)+'</div></section></div>'
+ content='<div class="wrap">'+content.replace('</main>','</div>')
+ P[k]=dict(title=title+' | TX Lock & Key',description=intro,body=content,area=area,service=kind)
+page('','Mobile Locksmith in Texas | 24/7 Dispatch','Texas locksmiths.<br><em>We come to you.</em>','Locked out? Lost your car keys? Call TX Lock &amp; Key for mobile locksmith service at your car, home or business.',cards+areas,[('How much will my visit cost?','Location, time of day, labor and parts affect the total. Ask for the travel fee and a breakdown of the work before approving it.'),('What should I have ready?','For vehicle work, have your ID and proof of ownership available. For a home or business, be ready to show your authority to enter.')])
+page('services','Texas Locksmith Services','Locksmith services','Choose the problem that fits your situation. Call to check equipment, parts and appointment availability in your area.',''.join(links(n,[(slug(x[0]),x[0]) for x in S[i:j]]) for i,j,n,*_ in groups)+areas)
+page('service-areas','Locksmith Service Areas in Texas','Where do you need help?','Choose your Texas city for local dispatch instructions. Our technicians travel to your location. Call to confirm coverage outside these areas.',areas+cards)
+page('about-us','About Our Texas Mobile Locksmith Team','TX Lock &amp; Key LLC','We’re a Texas mobile locksmith company. Our work ranges from replacing a lost car key in a parking lot to rekeying an office after a move.',article('How a visit works','First we identify your location and the lock or vehicle involved. Ask about travel charges, labor and parts when you call. At the appointment, show your authorization and review the work. Before the technician leaves, test each new key and remote together.')+cards)
+page('contact-us','Contact a Texas Locksmith | 24/7 Dispatch','Call a locksmith','Reach TX Lock &amp; Key at (210) 550-6890 for urgent lockouts or to arrange a scheduled visit. Call to confirm timing and the cost of a visit.',article('What to tell dispatch','Start with your city, ZIP code and a nearby landmark. For a car, include the year, make and model. For a building, describe the door, whether it closes, and whether a working key is available. Never share alarm codes or passwords.')+areas)
+for c,p,a,s in C:
+ page(city(c),'Locksmith in '+c+', TX','Locksmith in '+c+', TX',p,article('Planning your visit in '+c,a+f' <a href="@ROOT@{slug(s)}/">{s} details ↗</a>')+cards+areas,area=c)
+for idx,(n,d,p,q,a,w) in enumerate(S):
+ i,j,g,*_=next(x for x in groups if x[0]<=idx<x[1])
+ related=links('More '+g.lower()+' services',[(slug(x[0]),x[0]) for x in S[i:j] if x[0]!=n])
+ page(slug(n),n+' in Texas',n,p,article(d,a+f' <a href="@ROOT@contact-us/">Plan a visit ↗</a>')+related+areas,[(q,a)],kind=n)
+ P[slug(n)]['body']=P[slug(n)]['body'].replace('<h2>'+d+'</h2><p>'+a,'<div class="eyebrow">'+d+'</div><h2>'+q+'</h2><p>'+a).replace('<details><summary>'+q+'</summary><p>'+a+'</p></details>','')
+(T/'pages.json').write_text(json.dumps(P,ensure_ascii=False,indent=1))
+for k,v in P.items():
+ root='../' if k else './'
+ folder=D/k
+ folder.mkdir(exist_ok=True,parents=True)
+ body=(header+'<main>'+v['body']+'</main>'+footer).replace('@ROOT@',root).replace('@ASSET@',root)
+ body=body.replace('tel:+12105506890','https://texaslockkey.com/contact-us/')
+ (folder/'index.html').write_text(f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,follow"><title>{html.escape(v['title'])}</title><meta name="description" content="{html.escape(html.unescape(v['description']),quote=True)}"><link rel="stylesheet" href="{root}style.css"></head><body><div class="preview">WordPress theme demo · <a href="https://texaslockkey.com/">Visit the current website ↗</a></div>{body}</body></html>''')
+for name in ['style.css','van.svg']:(D/name).write_bytes((T/name).read_bytes())
+(D/'.nojekyll').touch()
+with open('TX-Keywords.csv','w') as f:
+ out=csv.writer(f);out.writerow(['Query','Target path','Basis'])
+ seen=set()
+ for term,k in [('locksmith',''),('mobile locksmith',''),('locksmith near me',''),('mobile locksmith near me',''),('car locksmith near me','automotive-locksmith'),('car key replacement near me','car-key-replacement'),('key duplication near me','key-duplication'),('locked out of house','house-lockout'),('locked out of car','car-lockout'),('key fob replacement','key-fob-programming'),('rekey locks','lock-rekeying')]:
+  out.writerow([term,'/'+k,'Published seed' if term not in ['locksmith','mobile locksmith'] else 'Core term']);seen.add(term)
+ def add(t,k):
+  if t.lower() not in seen:out.writerow([t.lower(),'/'+k+'/','Suggested variation']);seen.add(t.lower())
+ for c,*_ in C:
+  for t in ['locksmith '+c,c+' locksmith','locksmith in '+c+' TX','mobile locksmith '+c,'local locksmith '+c,'locksmith near me '+c]:add(t,city(c))
+ for n,*_,w in S:
+  for t in [n]+w.split(','):
+   for suffix in ['',' near me',' Texas']:add(t+suffix,slug(n))
+   for c,*_ in C:add(t+' '+c+' TX',slug(n))
+print(len(P),len(seen))
