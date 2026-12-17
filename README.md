@@ -1,6 +1,6 @@
 # TX Lock & Key LLC
 
-This repository contains a WordPress theme and its static design demo. The demo in docs is excluded from search indexing and links to the verified Maps profile. To publish the demo choose GitHub Pages, deploy from branch, main, /docs.
+This repository contains a WordPress theme and its static design demo. The demo in docs is excluded from search indexing and includes tap-to-call links on every page. The verified Maps profile link appears only in the review section at the bottom of the homepage. To publish the demo choose GitHub Pages, deploy from branch, main, /docs.
 
 ## WordPress setup
 
@@ -18,4 +18,4 @@ TX-Keywords.csv groups research terms by destination. Published seeds are drawn 
 
 Publish one production copy. For WordPress use the WordPress or SEO plugin sitemap and canonical tags. To deploy as static HTML instead, run python3 build.py, python3 verify.py and python3 publish.py with the final HTTPS origin as its argument. Serve dist at that origin with directory index support. Verify HTTPS, real 404s, trailing slashes, robots.txt, sitemap.xml, canonicals and response headers before submitting the sitemap. Do not publish a build with a test origin.
 
-Review excerpts and rating are a dated snapshot in content.py and the rating appears in build.py. Recheck the linked Google Maps listing before refreshing both. Confirm the correct published URL in the Business Profile. Track organic visits and calls from each city separately. Do not add unverified offices or aggregate rating markup. Existing WordPress pages need manual updates when the templates change.
+Review excerpts and rating are a dated snapshot in content.py. Recheck the linked Google Maps listing before refreshing the snapshot. Confirm the correct published URL in the Business Profile. Track organic visits and calls from each city separately. Do not add unverified offices or aggregate rating markup. Existing WordPress pages need manual updates when the templates change.

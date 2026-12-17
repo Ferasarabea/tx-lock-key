@@ -1,4 +1,4 @@
-from content import MAP, reviews, local, guides, crumb
+from content import reviews, local, guides, crumb
 from pathlib import Path
 import json,csv,html
 T=Path('tx-lock-key')
@@ -10,12 +10,10 @@ city=lambda c:'locksmith-'+slug(c)+'-tx'
 P={}
 phone='(210) 550-6890'
 icon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 3h4l2 5-3 2q2 5 7 7l2-3 5 2v4C12 24 0 12 4 3Z"/></svg>'
-call='<a class="btn" href="tel:+12105506890">'+icon+phone+'</a>'
+call='<a class="btn" href="tel:+12105506890">'+icon+'Call '+phone+'</a>'
 nav=''.join(f'<a href="@ROOT@{k}/">{v}</a>' for k,v in [('services','Services'),('service-areas','Service areas'),('about-us','About us'),('contact-us','Contact')])
 header=(T/'header.html').read_text().replace('@NAV@',nav).replace('@CALL@',call)
 footer=(T/'footer.html').read_text().replace('@PHONE@',call).replace('</footer>',call.replace('class="btn"','class="btn mobile"')+'</footer>')
-footer=footer.replace('<p>Mobile',f'<p><a href="{MAP}">TX Lock &amp; Key LLC on Google Maps ↗</a></p><p>Mobile')
-header=header.replace('<nav>',f'<a class="rating" href="{MAP}">★ 4.9 on Google</a><nav>')
 (T/'top.html').write_text(header)
 (T/'bottom.html').write_text(footer)
 def links(title,L):
@@ -33,10 +31,8 @@ def page(k,title,h,intro,body,faq=[],area='Texas',kind=''):
  other='<a class="textlink" href="@ROOT@services/">Our services ↓</a>' if k!='services' else '<a class="textlink" href="@ROOT@service-areas/">Find your city ↗</a>'
  content=f'<div class="hero {"inside" if k else ""}"><div><div class="tag">{label}</div><h1>{h}</h1><p>{intro}</p><div class="buttons">{call}{other}</div></div><img src="@ASSET@van.svg" width="720" height="510" fetchpriority="high" style="height:auto" alt="Illustration of a TX Lock &amp; Key mobile locksmith van against the Texas skyline"></div></main><div class="band"><div class="wrap row"><span>Texas licensed</span><span>24/7 phone line</span><span>Mobile service</span><span>On-site key cutting</span></div></div><div class="wrap">'+body
  faq=faq+[(f'How do I find a locksmith near me in {area}?','Call '+phone+' with your ZIP code and nearest cross street. Ask dispatch to confirm coverage, arrival time and the service call fee before you book.')]
- content+='<section><div class="article"><h2>Common questions</h2>'+''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q,a in faq)+'</div></section></div>'
+ content+='<section><div class="article"><h2>Common questions</h2>'+''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q,a in faq)+'</div></section>'+(reviews if not k else '')+'</div>'
  content='<div class="wrap">'+crumb(k,title,area,kind)+content.replace('</main>','</div>')
- if k in ('','about-us','contact-us','service-areas','services') or area!='Texas':
-  content=content.replace('<section><div class="article"><h2>Common questions',reviews+'<section><div class="article"><h2>Common questions')
  description=intro
  if kind:
   description=f'{kind} in Texas from TX Lock & Key. {S[idx][1]}. Call {phone} for mobile service, pricing and availability.'
@@ -71,8 +67,7 @@ for k,v in P.items():
  folder=D/k
  folder.mkdir(exist_ok=True,parents=True)
  body=(header+'<main>'+v['body']+'</main>'+footer).replace('@ROOT@',root).replace('@ASSET@',root)
- body=body.replace('tel:+12105506890',MAP).replace(icon+phone, 'View Google profile ↗')
- (folder/'index.html').write_text(f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,follow"><title>{html.escape(v['title'])}</title><meta name="description" content="{html.escape(html.unescape(v['description']),quote=True)}"><link rel="stylesheet" href="{root}style.css"></head><body><div class="preview">WordPress theme preview · <a href="{MAP}">View Google Business Profile ↗</a></div>{body}</body></html>''')
+ (folder/'index.html').write_text(f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,follow"><title>{html.escape(v['title'])}</title><meta name="description" content="{html.escape(html.unescape(v['description']),quote=True)}"><link rel="stylesheet" href="{root}style.css"></head><body>{body}</body></html>''')
 for name in ['style.css','van.svg']:(D/name).write_bytes((T/name).read_bytes())
 (D/'.nojekyll').touch()
 with open('TX-Keywords.csv','w') as f:
