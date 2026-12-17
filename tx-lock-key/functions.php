@@ -16,21 +16,38 @@ function tx_page(){
  $key=get_post_meta(get_queried_object_id(),'_tx_key',true);
  return $key ? (tx_catalog()[$key==='tx-home'?'':$key] ?? []) : [];
 }
+function tx_area($name){
+ $state=['@type'=>'State','name'=>'Texas','containedInPlace'=>['@type'=>'Country','name'=>'US']];
+ return $name==='Texas' ? $state : ['@type'=>'City','name'=>$name,'containedInPlace'=>$state];
+}
 function tx_render($html){
  return str_replace(['@ROOT@','@ASSET@'],[esc_url(home_url('/')),esc_url(get_template_directory_uri().'/')],$html);
 }
 add_filter('pre_get_document_title',function($title){
  $p=tx_page();
- return $p ? esc_html($p['title']) : $title;
+ return ($p && !defined('WPSEO_VERSION') && !defined('RANK_MATH_VERSION')) ? esc_html($p['title']) : $title;
 });
 add_action('wp_head',function(){
  $p=tx_page();
  if (!$p) return;
  if (!defined('WPSEO_VERSION') && !defined('RANK_MATH_VERSION'))
   echo '<meta name="description" content="'.esc_attr(html_entity_decode($p['description'])).'">';
- $biz=['@type'=>'Locksmith','@id'=>home_url('/#business'),'name'=>'TX Lock & Key LLC','telephone'=>'+12105506890','url'=>home_url('/'),'areaServed'=>['Dallas','Fort Worth','Denton','Aubrey','El Paso','Tyler','San Antonio']];
+ $biz=['@type'=>'Locksmith','@id'=>home_url('/#business'),'name'=>'TX Lock & Key LLC','sameAs'=>['https://maps.app.goo.gl/rCT24MXNNtsQ9Aq46?g_st=ic'],'telephone'=>'+12105506890','url'=>home_url('/'),'areaServed'=>array_map('tx_area',['Dallas','Fort Worth','Denton','Aubrey','El Paso','Tyler','San Antonio'])];
  $graph=[$biz];
- if ($p['service'] || $p['area']!=='Texas') $graph[]=['@type'=>'Service','serviceType'=>$p['service']?:'Mobile locksmith','provider'=>['@id'=>$biz['@id']],'areaServed'=>$p['area'],'url'=>get_permalink()];
+ if (!defined('WPSEO_VERSION') && !defined('RANK_MATH_VERSION')){
+  $url=get_permalink(get_queried_object_id());
+  foreach(['og:type'=>'website','og:title'=>$p['title'],'og:description'=>html_entity_decode($p['description']),'og:url'=>$url,'og:site_name'=>'TX Lock & Key LLC'] as $prop=>$value){
+   echo '<meta property="'.esc_attr($prop).'" content="'.esc_attr($value).'">';
+  }
+  if (!is_front_page()){
+   $crumbs=[['@type'=>'ListItem','position'=>1,'name'=>'Home','item'=>home_url('/')]];
+   $parent=$p['service'] ? 'services' : ($p['area']!=='Texas' ? 'service-areas' : '');
+   if ($parent) $crumbs[]=['@type'=>'ListItem','position'=>2,'name'=>$parent==='services'?'Services':'Service areas','item'=>home_url('/'.$parent.'/')];
+   $crumbs[]=['@type'=>'ListItem','position'=>count($crumbs)+1,'name'=>get_the_title(get_queried_object_id()),'item'=>$url];
+   $graph[]=['@type'=>'BreadcrumbList','itemListElement'=>$crumbs];
+  }
+ }
+ if ($p['service'] || $p['area']!=='Texas') $graph[]=['@type'=>'Service','serviceType'=>$p['service']?:'Mobile locksmith','provider'=>['@id'=>$biz['@id']],'areaServed'=>tx_area($p['area']),'url'=>get_permalink(get_queried_object_id())];
  echo '<script type="application/ld+json">'.wp_json_encode(['@context'=>'https://schema.org','@graph'=>$graph],JSON_HEX_TAG).'</script>';
 });
 add_action('admin_menu',function(){
@@ -41,6 +58,10 @@ function tx_setup(){
  echo '<div class="wrap"><h1>TX Lock &amp; Key setup</h1><p>Run on a fresh staging installation with Post name permalinks. This publishes missing pages and assigns the new homepage. Existing pages are skipped. Review coverage, phone, license and specialty work before launch.</p>';
  if (isset($_POST['tx_build'])){
   check_admin_referer('tx_build');
+  if (get_option('permalink_structure')!=='/%postname%/' || !current_user_can('unfiltered_html')){
+   echo '<p>Choose Post name under Settings → Permalinks and use an administrator with unfiltered HTML access before setup.</p>';
+   return;
+  }
   foreach(tx_catalog() as $key=>$p){
    $slug=$key?:'tx-home';
    if (get_page_by_path($slug)){

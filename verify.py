@@ -21,3 +21,14 @@ for k,v in P.items():
  assert '@ROOT@' not in h and '@ASSET@' not in h
  Check().feed(h)
 print('38 pages passed',count,'links/assets')
+from content import MAP,local,guides
+assert len(local)==7 and len(guides)==26
+for k,p in P.items():
+ h=(Path('docs')/k/'index.html').read_text()
+ assert 'texaslockkey.com' not in h and MAP in h and 'noindex,follow' in h
+ assert ('aria-label="Breadcrumb"' in h)==bool(k)
+ assert len(p['description'])<=165 and len(p['title'])<=72
+ assert p['area']=='Texas' or (h.count('<blockquote>')==3 and h.count('<details>')>=3)
+ assert not p['service'] or 'What affects the quote?' in h
+ print('',end='')
+print('City, service, metadata, Maps links and review checks passed')

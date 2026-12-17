@@ -1,0 +1,41 @@
+"""Build a production static site with an explicit canonical domain."""
+import sys,json,shutil,re,html
+from pathlib import Path
+from urllib.parse import urlsplit
+from content import MAP
+base=sys.argv[1].rstrip('/')
+assert re.fullmatch(r'https://[A-Za-z0-9.-]+',base) and not urlsplit(base).hostname.endswith('github.io')
+T=Path('tx-lock-key')
+P=json.loads((T/'pages.json').read_text())
+out=Path('dist')
+out.mkdir(exist_ok=True)
+for f in ['style.css','van.svg']:shutil.copy(T/f,out/f)
+biz={'@type':'Locksmith','@id':base+'/#business','name':'TX Lock & Key LLC','url':base+'/','telephone':'+12105506890','sameAs':[MAP],'areaServed':[p['area']+', TX' for p in P.values() if p['area']!='Texas']}
+urls=[]
+def url(k):return base+'/'+(k+'/' if k else '')
+for k,p in P.items():
+ target=url(k)
+ urls.append(target)
+ graph=[biz]
+ service=p['service']
+ city=p['area']!='Texas'
+ if service or city:
+  graph.append({'@type':'Service','name':p['title'].split(' | ')[0],'serviceType':service or 'Mobile locksmith','areaServed':p['area']+(', TX' if city else ''),'provider':{'@id':biz['@id']},'url':target})
+ if k:
+  path=['']+(['services'] if service else ['service-areas'] if city else [])+[k]
+  graph.append({'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','name':P[x]['title'].split(' | ')[0] if x else 'Home','position':i,'item':url(x)} for i,x in enumerate(path,1)]})
+ ld=json.dumps({'@context':'https://schema.org','@graph':graph},ensure_ascii=False).replace('</','<\\/')
+ title=html.escape(p['title'])
+ desc=html.escape(html.unescape(p['description']))
+ body=((T/'top.html').read_text()+'<main>'+p['body']+'</main>'+(T/'bottom.html').read_text()).replace('@ROOT@','/').replace('@ASSET@','/')
+ page=f'''<!doctype html><html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{target}">
+<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{target}"><meta property="og:type" content="website">
+<link rel="stylesheet" href="/style.css"><script type="application/ld+json">{ld}</script></head><body>{body}</body></html>'''
+ assert 'noindex' not in page and MAP in page and 'tel:+12105506890' in page and page.count('<h1>')==1
+ assert json.loads(page.split('application/ld+json">')[1].split('</script>')[0])['@graph']==graph
+ (out/k).mkdir(exist_ok=True)
+ (out/k/'index.html').write_text(page)
+(out/'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: '+base+'/sitemap.xml\n')
+(out/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join('<url><loc>'+u+'</loc></url>\n' for u in urls)+'</urlset>')
+print('Verified',len(urls),'production pages with canonical URLs and structured data')
