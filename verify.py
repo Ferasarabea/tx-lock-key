@@ -25,7 +25,7 @@ from content import MAP,local,guides
 assert len(local)==7 and len(guides)==26
 for k,p in P.items():
  h=(Path('docs')/k/'index.html').read_text()
- assert 'texaslockkey.com' not in h and 'noindex,follow' in h
+ assert 'texaslockkey.com' not in h and 'noindex' not in h.lower()
  assert ('aria-label="Breadcrumb"' in h)==bool(k)
  assert len(p['description'])<=165 and len(p['title'])<=72
  assert p['area']=='Texas' or h.count('<details>')>=3

@@ -1,6 +1,6 @@
 # TX Lock & Key LLC
 
-This repository contains a WordPress theme and its static design demo. The demo in docs is excluded from search indexing and includes tap-to-call links on every page. The verified Maps profile link appears only in the review section at the bottom of the homepage. Pages uses GitHub Actions. Push to main or manually run Publish TX Lock and Key after a custom domain change. The workflow publishes docs on ferasarabea.github.io and the indexable dist build on texaslockkey.com.
+This repository contains a WordPress theme and its static design demo. The demo in docs allows indexing and includes tap-to-call links on every page. The verified Maps profile link appears only in the review section at the bottom of the homepage. Pages uses GitHub Actions. Push to main or manually run Publish TX Lock and Key after a custom domain change. The workflow publishes docs on ferasarabea.github.io and the indexable dist build on texaslockkey.com.
 
 ## WordPress setup
 

@@ -67,7 +67,7 @@ for k,v in P.items():
  folder=D/k
  folder.mkdir(exist_ok=True,parents=True)
  body=(header+'<main>'+v['body']+'</main>'+footer).replace('@ROOT@',root).replace('@ASSET@',root)
- (folder/'index.html').write_text(f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,follow"><title>{html.escape(v['title'])}</title><meta name="description" content="{html.escape(html.unescape(v['description']),quote=True)}"><link rel="stylesheet" href="{root}style.css"></head><body>{body}</body></html>''')
+ (folder/'index.html').write_text(f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(v['title'])}</title><meta name="description" content="{html.escape(html.unescape(v['description']),quote=True)}"><link rel="stylesheet" href="{root}style.css"></head><body>{body}</body></html>''')
 for name in ['style.css','van.svg']:(D/name).write_bytes((T/name).read_bytes())
 (D/'.nojekyll').touch()
 with open('TX-Keywords.csv','w') as f:
