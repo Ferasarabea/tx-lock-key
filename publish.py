@@ -50,3 +50,31 @@ for u in urls:
  assert objects[1]['mainEntity']['@id'] in {o.get('@id') for o in objects}
  assert h.count('<section class="answer">')==1
 print('All answer sections, entity references and search crawler rules passed.')
+
+# Preserve incoming links from the previous WordPress service menu.
+# GitHub Pages serves static files, so use zero-delay HTML redirects.
+legacy_services = {
+    'automotive-locksmith': 'automotive-locksmith',
+    'car-key-replacement': 'car-key-replacement',
+    'emergency-locksmith': 'emergency-locksmith',
+    'lock-rekey': 'lock-rekeying',
+    'commercial-locksmith': 'commercial-locksmith',
+    'ignition-repair': 'ignition-repair',
+}
+for old, new in legacy_services.items():
+    target = url(new)
+    assert target in urls and (out/new/'index.html').is_file()
+    legacy = 'locksmith_service/' + old
+    assert legacy not in P and url(legacy) not in urls
+    path = out/legacy
+    path.mkdir(parents=True, exist_ok=True)
+    label = html.escape(P[new]['title'].split(' | ')[0])
+    (path/'index.html').write_text(f'''<!doctype html>
+<html lang="en-US"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{label} | TX Lock &amp; Key</title>
+<link rel="canonical" href="{target}">
+<meta http-equiv="refresh" content="0; url={target}">
+</head><body><p>This service has moved. <a href="{target}">{label}</a></p></body></html>
+''', encoding='utf-8')
+print('Preserved', len(legacy_services), 'old service URLs outside the sitemap.')
