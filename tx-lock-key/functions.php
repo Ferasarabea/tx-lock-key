@@ -42,7 +42,9 @@ add_action('wp_head',function(){
   if (!is_front_page()){
    $crumbs=[['@type'=>'ListItem','position'=>1,'name'=>'Home','item'=>home_url('/')]];
    $parent=$p['service'] ? 'services' : ($p['area']!=='Texas' ? 'service-areas' : '');
-   if ($parent) $crumbs[]=['@type'=>'ListItem','position'=>2,'name'=>$parent==='services'?'Services':'Service areas','item'=>home_url('/'.$parent.'/')];
+   if ($p['service'] && $p['area']!=='Texas'){
+    $crumbs[]=['@type'=>'ListItem','position'=>2,'name'=>$p['area'],'item'=>home_url('/locksmith-'.sanitize_title($p['area']).'-tx/')];
+   } elseif ($parent) $crumbs[]=['@type'=>'ListItem','position'=>2,'name'=>$parent==='services'?'Services':'Service areas','item'=>home_url('/'.$parent.'/')];
    $crumbs[]=['@type'=>'ListItem','position'=>count($crumbs)+1,'name'=>get_the_title(get_queried_object_id()),'item'=>$url];
    $graph[]=['@type'=>'BreadcrumbList','itemListElement'=>$crumbs];
   }

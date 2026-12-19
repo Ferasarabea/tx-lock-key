@@ -5,10 +5,10 @@ This repository contains a WordPress theme and its static design demo. The demo 
 ## WordPress setup
 
 1. Make a backup of production. Test on a fresh staging installation with Post name permalinks and a single-site administrator who can publish unfiltered HTML.
-2. Upload the zipped tx-lock-key folder under Appearance → Themes, activate it and open Appearance → TX site setup. The publish button creates 38 WordPress pages and sets the new front page. It skips occupied slugs. Check the results and reconcile any skipped pages before launch.
+2. Upload the zipped tx-lock-key folder under Appearance → Themes, activate it and open Appearance → TX site setup. The publish button creates 62 WordPress pages and sets the new front page. It skips occupied slugs. Check the results and reconcile any skipped pages before launch.
 3. Edit each page in its Custom HTML block. Production phone links use +12105506890. Confirm the license, scheduling, and all service offerings, especially panic bars and mailbox work. Review the phone-only contact page before replacing an existing form.
 4. Before migration, inventory every live URL. Retain existing pages outside this set. Preserve or permanently redirect changed paths such as /locksmith_service/car-key-replacement/ to /car-key-replacement/. Carry over analytics, forms and any SEO plugin settings. Use a WordPress-aware URL replacement for staging and theme asset links. Check canonicals, indexability and the WordPress or Yoast sitemap before submitting to Search Console.
-5. The static demo is a snapshot. WordPress edits do not sync to GitHub. Run python3 build.py and python3 verify.py from the project root after editing local.txt, guidance.txt, content.py, data, services, source templates or styling. Rebuilding replaces generated files, never database content.
+5. The static demo is a snapshot. WordPress edits do not sync to GitHub. Run python3 build.py and python3 verify.py from the project root after editing markets.py, jobs.py, local.txt, guidance.txt, content.py, data, services, source templates or styling. Rebuilding replaces generated files, never database content.
 
 ## Keyword map
 

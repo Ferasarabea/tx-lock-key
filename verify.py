@@ -3,7 +3,7 @@ from pathlib import Path
 from html.parser import HTMLParser
 ET.parse('tx-lock-key/van.svg')
 P=json.load(open('tx-lock-key/pages.json'))
-assert len(P)==len(set(v['title'] for v in P.values()))==len(set(v['description'] for v in P.values()))==38
+assert len(P)==len(set(v['title'] for v in P.values()))==len(set(v['description'] for v in P.values()))==62
 count=0
 class Check(HTMLParser):
  def handle_starttag(self,t,a):
@@ -21,14 +21,14 @@ for k,v in P.items():
  assert h.count('<h1>')==1 and 'locksmith near me' in h.lower() and 'tel:+12105506890' in v['body']
  assert '@ROOT@' not in h and '@ASSET@' not in h
  Check().feed(h)
-print('38 pages passed',count,'links/assets')
+print(len(P),'pages passed',count,'links/assets')
 from content import MAP,local,guides
 assert len(local)==7 and len(guides)==26
 for k,p in P.items():
  h=(Path('docs')/k/'index.html').read_text()
  assert 'texaslockkey.com' not in h and 'noindex' not in h.lower()
  assert ('aria-label="Breadcrumb"' in h)==bool(k)
- assert len(p['description'])<=165 and len(p['title'])<=72
+ assert len(p['description'])<=165 and len(p['title'])<=72,(k,len(p['description']),len(p['title']))
  assert p['area']=='Texas' or h.count('<details>')>=2
  assert h.count('href="tel:+12105506890"')==4 and h.count('Call (210) 550-6890')>=4
  assert 'class="btn mobile" href="tel:+12105506890"' in h
@@ -37,3 +37,19 @@ for k,p in P.items():
  assert not p['service'] or 'What affects the quote?' in h
  print('',end='')
 print('City, service, metadata, Maps links and review checks passed')
+from markets import plans, markets, destination
+from jobs import photos,source
+assert all(source(key) in P['']['body'] for key in photos)
+assert len(plans)==8 and set(markets)=={'Denton','El Paso','Dallas'}
+for city in markets:
+ hub='locksmith-'+city.lower().replace(' ','-')+'-tx'
+ for n in plans:
+  path=destination(n,city)
+  parent=n.lower().replace(' ','-')
+  row=P[path]
+  assert row['area']==city and row['service']==n
+  assert row['body'].count('type="checkbox"')>=3
+  for key in [hub,parent]:
+   assert '@ROOT@'+path+'/' in P[key]['body']
+   assert '@ROOT@'+key+'/' in row['body']
+print('Local guides, checklists, photos and two-way navigation checks passed')

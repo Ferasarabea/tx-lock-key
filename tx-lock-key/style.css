@@ -1,6 +1,6 @@
 /*
 Theme Name: TX Lock & Key
-Version: 1.0
+Version: 1.1
 Requires PHP: 7.4
 */
 *{box-sizing:border-box}body{margin:0;color:#102337;font:17px/1.55 Arial,sans-serif;background:#fff8e7}a{color:inherit;text-decoration:none}a:focus-visible,summary:focus-visible{outline:3px solid #348ef0}a:hover,summary:hover{color:#c6340c}header,footer{border-bottom:2px solid} .wrap{width:min(1180px,90%);margin:auto}header .wrap,nav,.brand,.btn,.buttons,.row,.links a,.grid a,.top{display:flex;align-items:center;gap:24px}.row,header .wrap,.links a,.grid a,.top{justify-content:space-between}header .wrap{min-height:87px}.brand,h1,h2,h3{font-weight:1000;letter-spacing:-.055em;line-height:1.02;margin:0}.brand{gap:10px;font-size:24px;white-space:nowrap}.brand small{display:block;font-size:10px;letter-spacing:.25em;margin-top:6px}.brand svg{width:48px;height:48px}nav{font-weight:bold;font-size:15px}nav details{position:relative}summary{cursor:pointer}.menu{display:none}.btn{border:2px solid #102337;justify-content:center;background:#ff6237;font-weight:800;padding:14px 21px;border-radius:8px;gap:10px;box-shadow:0 4px #102337;color:#0d1e30}.btn:hover{background:#ffbf54;color:#102337;transform:translateY(-1px)}.btn svg{width:21px;height:21px}header .btn{padding:10px 17px;font-size:16px}.hero{display:grid;grid-template-columns:49% 51%;align-items:center;padding:56px 0 64px}.hero img{width:108%;margin-left:-4%}.tag,.eyebrow{font-weight:800;letter-spacing:.13em;font-size:12px;text-transform:uppercase;display:flex;gap:10px;align-items:center}.tag:before,.eyebrow:before{content:'';width:28px;height:4px;background:#f04b20}.tag:before{width:10px;height:10px;border-radius:50%;background:#16744e;box-shadow:0 0 0 4px #16744e22;margin-left:4px}h1{font-size:clamp(44px,5.2vw,78px);margin:23px 0;line-height:.99;text-wrap:balance}h1 em{font-style:normal;color:#d84017}.hero p{font-size:20px;max-width:495px;margin:0 0 29px;color:#374655}.buttons{flex-wrap:wrap;gap:22px}.textlink{font-weight:bold;border-bottom:2px solid}.band,footer{background:#102337;color:#fff8e7}.band .row{padding:23px 0;font-weight:bold;flex-wrap:wrap}.band span:before{content:"★";color:#ffab47;margin-right:12px}section{padding:62px 0}h2{font-size:clamp(32px,3.5vw,50px);margin:14px 0 30px}h3{font-size:26px;letter-spacing:-.035em}.grid,.links{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}.grid a{display:block;padding:26px 22px;background:#fffdf6;border:2px solid #102337;border-radius:13px;box-shadow:0 4px #102337}.grid a:hover{background:#ffdf9f}.grid svg{width:44px;height:44px;margin:0 0 22px}.grid b{float:right;font-size:24px}.grid p{font-size:16px;margin-bottom:0}.links{grid-template-columns:repeat(3,1fr);gap:0 36px}.links a{border-bottom:1px solid #10233750;padding:15px 0;font-weight:bold}.links b{color:#d84017}section+section{border-top:1px solid #10233744}.article{max-width:780px;font-size:19px}.article a{text-decoration:underline}.article summary{font-weight:bold;padding:16px 0}.article details{border-top:1px solid #10233744}footer{padding:40px 0}footer a{text-decoration:underline}footer .row{flex-wrap:wrap}.inside h1{font-size:clamp(42px,5vw,70px)}.inside img{width:84%;margin:auto}.inside{padding:42px 0}.mobile{display:none}
@@ -10,3 +10,18 @@ Requires PHP: 7.4
 @media(max-width:700px){.quotes{grid-template-columns:1fr}.crumb{display:flex;gap:6px;font-size:13px}.crumb span{overflow-wrap:anywhere}.inside h1{font-size:clamp(35px,9.2vw,55px)}}
 
 .btn{white-space:nowrap}.mobile{bottom:calc(10px + env(safe-area-inset-bottom,0px))}@media(max-width:700px){footer{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}}
+
+/* Local service guides and field photography */
+.with-photo,.visit{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,36%);align-items:center;gap:5%}
+.with-photo{grid-template-columns:1fr 203px;max-width:1060px}
+.with-photo figure{margin:0}.with-photo img,.work img{display:block;width:100%;height:auto;border-radius:14px;border:2px solid #102337}
+.with-photo figcaption,.visit small{display:block;font-size:14px;color:#425366;margin-top:10px}
+.visit fieldset{min-width:0;margin:0;border:2px solid;border-radius:16px;box-shadow:0 4px #102337;padding:18px 24px 24px;background:#fffdf6}
+.visit legend{font-size:23px;font-weight:bold;background:#ffbd59;border:2px solid;padding:4px 12px;border-radius:9px;letter-spacing:-.03em}
+.visit label{display:flex;align-items:flex-start;gap:12px;padding:13px 0;border-bottom:1px solid #10233733;cursor:pointer}
+.visit input{flex:none;width:21px;height:21px;margin:3px 0;accent-color:#16744e}.visit input:checked+span{color:#126140}
+.visit h3{margin-top:32px}.visit p{max-width:59ch;font-size:18px}
+.work{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;max-width:872px}.work img{aspect-ratio:203/260;object-fit:cover;margin:0 auto 12px;max-width:203px}
+.work a{font-weight:bold}.work a:hover img{border-color:#d84017}
+@media(max-width:760px){.visit,.with-photo{grid-template-columns:1fr;gap:18px}.with-photo figure{display:flex;align-items:center;gap:18px}.with-photo img{width:42%;max-width:155px}.work{grid-template-columns:repeat(2,minmax(0,1fr));font-size:15px}.work a{max-width:203px}.visit fieldset{padding:14px 18px 18px}.visit p{font-size:17px}}
+@media(max-width:1050px){.hero .buttons{flex-wrap:wrap}.links a{gap:8px}}

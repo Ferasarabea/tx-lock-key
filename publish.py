@@ -3,6 +3,7 @@ import sys,json,shutil,re,html
 from pathlib import Path
 from urllib.parse import urlsplit
 from content import MAP
+from jobs import production_photos
 base=sys.argv[1].rstrip('/')
 assert re.fullmatch(r'https://[A-Za-z0-9.-]+',base) and not urlsplit(base).hostname.endswith('github.io')
 T=Path('tx-lock-key')
@@ -10,7 +11,8 @@ P=json.loads((T/'pages.json').read_text())
 out=Path('dist')
 out.mkdir(exist_ok=True)
 for f in ['style.css','van.svg']:shutil.copy(T/f,out/f)
-biz={'@type':'Locksmith','@id':base+'/#business','name':'TX Lock & Key LLC','url':base+'/','telephone':'+12105506890','sameAs':[MAP],'areaServed':[p['area']+', TX' for p in P.values() if p['area']!='Texas']}
+hosted=production_photos(out)
+biz={'@type':'Locksmith','@id':base+'/#business','name':'TX Lock & Key LLC','url':base+'/','telephone':'+12105506890','sameAs':[MAP],'areaServed':[p['area']+', TX' for p in P.values() if p['area']!='Texas' and not p['service']]}
 urls=[]
 def url(k):return base+'/'+(k+'/' if k else '')
 for k,p in P.items():
@@ -22,12 +24,13 @@ for k,p in P.items():
  if service or city:
   graph.append({'@type':'Service','@id':target+'#service','name':p['title'].split(' | ')[0],'serviceType':service or 'Mobile locksmith','areaServed':p['area']+(', TX' if city else ''),'provider':{'@id':biz['@id']},'url':target})
  if k:
-  path=['']+(['services'] if service else ['service-areas'] if city else [])+[k]
+  path=['']+(['locksmith-'+p['area'].lower().replace(' ','-')+'-tx'] if city and service else ['services'] if service else ['service-areas'] if city else [])+[k]
   graph.append({'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','name':P[x]['title'].split(' | ')[0] if x else 'Home','position':i,'item':url(x)} for i,x in enumerate(path,1)]})
  ld=json.dumps({'@context':'https://schema.org','@graph':graph},ensure_ascii=False).replace('</','<\\/')
  title=html.escape(p['title'])
  desc=html.escape(html.unescape(p['description']))
  body=((T/'top.html').read_text()+'<main>'+p['body']+'</main>'+(T/'bottom.html').read_text()).replace('@ROOT@','/').replace('@ASSET@','/')
+ for original,asset in hosted.items():body=body.replace(original,asset)
  if not k:
   body=body.replace('<section class="ratings">','<section class="ratings" id="reviews">')
   assert body.count('id="reviews"')==1

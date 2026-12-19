@@ -1,3 +1,5 @@
+from markets import plans, markets, cases, destination, render
+from jobs import photos, image
 from content import reviews, local, guides, crumb
 from pathlib import Path
 import json,csv,html
@@ -41,6 +43,9 @@ basics={
 def page(k,title,h,intro,body,faq=[],area='Texas',kind=''):
  label='24/7 dispatch · Texas' if area=='Texas' else area+', TX · Mobile service'
  other='<a class="textlink" href="@ROOT@services/">Our services ↓</a>' if k!='services' else '<a class="textlink" href="@ROOT@service-areas/">Find your city ↗</a>'
+ if kind and area!='Texas':
+  other=f'<a class="textlink" href="@ROOT@{city(area)}/">All {area} services ↗</a>'
+  if area=='El Paso':label='El Paso, TX · Call ahead'
  if k in basics:
   block=answer(*basics[k])
   body=body.replace(areas,block+areas) if not k else block+body
@@ -49,12 +54,14 @@ def page(k,title,h,intro,body,faq=[],area='Texas',kind=''):
  content+='<section><div class="article"><h2>Common questions</h2>'+''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q,a in faq)+'</div></section>'+(reviews if not k else '')+'</div>'
  content='<div class="wrap">'+crumb(k,title,area,kind)+content.replace('</main>','</div>')
  description=intro
- if kind:
+ if kind and area=='Texas':
   description=f'{kind} in Texas from TX Lock & Key. {S[idx][1]}. Call {phone} for mobile service, pricing and availability.'
- if area!='Texas':
+ if area!='Texas' and not kind:
   description=local[area][0]+f', TX. Call {phone} to check mobile locksmith availability and request a quote.'
  P[k]=dict(title=title+' | TX Lock & Key',description=description,body=content,area=area,service=kind)
-page('','Mobile Locksmith in Texas | 24/7 Dispatch','Texas locksmiths.<br><em>We come to you.</em>','Locked out? Lost your car keys? Call TX Lock &amp; Key for mobile locksmith service at your car, home or business.',cards+areas,[('How much will my visit cost?','Location, time of day, labor and parts affect the total. Ask for the travel fee and a breakdown of the work before approving it.'),('What should I have ready?','For vehicle work, have your ID and proof of ownership available. For a home or business, be ready to show your authority to enter.')])
+gallery='<section><div class="eyebrow">From our team</div><h2>Our locksmith work</h2><div class="work">'+''.join(f'<a href="@ROOT@{slug(n)}/">{image(key)}{n} ↗</a>' for key,(_,_,_,n) in photos.items())+'</div></section>'
+quick=links('Popular local services',[(destination(n,c),n+' in '+c) for c,n in [('Denton','Car key replacement'),('Dallas','Car lockout'),('El Paso','Key fob programming')]])
+page('','Mobile Locksmith in Texas | 24/7 Dispatch','Texas locksmiths.<br><em>We come to you.</em>','Locked out? Lost your car keys? Call TX Lock &amp; Key for mobile locksmith service at your car, home or business.',cards+areas+quick+gallery,[('How much will my visit cost?','Location, time of day, labor and parts affect the total. Ask for the travel fee and a breakdown of the work before approving it.'),('What should I have ready?','For vehicle work, have your ID and proof of ownership available. For a home or business, be ready to show your authority to enter.')])
 page('services','Texas Locksmith Services','Locksmith services','Choose the problem that fits your situation. Call to check equipment, parts and appointment availability in your area.',''.join(links(n,[(slug(x[0]),x[0]) for x in S[i:j]]) for i,j,n,*_ in groups)+areas)
 page('service-areas','Locksmith Service Areas in Texas','Where do you need help?','Choose your Texas city for local dispatch instructions. Our technicians travel to your location. Call to confirm coverage outside these areas.',areas+cards)
 page('about-us','About Our Texas Mobile Locksmith Team','TX Lock &amp; Key LLC','We’re a Texas mobile locksmith company. Our work ranges from replacing a lost car key in a parking lot to rekeying an office after a move.',article('How a visit works','First we identify your location and the lock or vehicle involved. Ask about travel charges, labor and parts when you call. At the appointment, show your authorization and review the work. Before the technician leaves, test each new key and remote together.')+cards)
@@ -67,6 +74,10 @@ for c,p,a,s in C:
  details=article('Where to meet in '+c,p+'</p><p>'+a)
  choices=links('Locksmith services in '+c,[service_link(i) for i in ids.split(',')])
  intro='TX Lock &amp; Key LLC offers '+focus[0].lower()+focus[1:]+'. Call to confirm '+('regional scheduling' if c in ['El Paso','Tyler'] else 'availability')+' and the cost of a visit to your ZIP code.'
+ if c in markets:
+  local_links=[(destination(n,c),n) for n in plans]
+  extra=[service_link(i) for i in ids.split(',') if S[int(i)][0] not in plans]
+  choices=links('Locksmith services in '+c,local_links+extra)
  page(city(c),'Locksmith in '+c+', TX | Mobile Service','Locksmith in '+c+', TX',intro,answer(q1,a1)+choices+details+cards,[(q2,a2)],area=c)
 for idx,(n,d,p,q,a,w) in enumerate(S):
  i,j,g,*_=next(x for x in groups if x[0]<=idx<x[1])
@@ -75,7 +86,16 @@ for idx,(n,d,p,q,a,w) in enumerate(S):
  related=links('More '+g.lower()+' services',[service_link(x) for x in range(i,j) if x!=idx and x!=int(target)])
  guide=answer(*answers[n])+article(issue,advice+f' <a href="@ROOT@{path}/">{name} details ↗</a>')
  guide+=article('What affects the quote?',price+' <a href="@ROOT@contact-us/">Contact dispatch ↗</a>')
- page(slug(n),n+' in Texas',n,p,guide+related+areas,[(q,a)],kind=n)
+ locations=areas
+ if n in plans:
+  locations=links(n+' by city',[(destination(n,c) if c in markets else city(c),c+', TX') for c,*_ in C])
+ page(slug(n),n+' in Texas',n,p,guide+related+locations,[(q,a)],kind=n)
+for c in markets:
+ assert set(cases[c])==set(plans)
+ for n in plans:
+  intro,body,faq=render(c,n,answer,links,article,slug,city)
+  title=n+' in '+c+', TX'
+  page(destination(n,c),title,title,intro,body,faq,area=c,kind=n)
 (T/'pages.json').write_text(json.dumps(P,ensure_ascii=False,indent=1))
 for k,v in P.items():
  root='../' if k else './'
@@ -97,5 +117,5 @@ with open('TX-Keywords.csv','w') as f:
  for n,*_,w in S:
   for t in [n]+w.split(','):
    for suffix in ['',' near me',' Texas']:add(t+suffix,slug(n))
-   for c,*_ in C:add(t+' '+c+' TX',slug(n))
+   for c,*_ in C:add(t+' '+c+' TX',destination(n,c) if n in plans and c in markets else slug(n))
 print(len(P),len(seen))
