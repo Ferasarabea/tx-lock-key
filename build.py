@@ -59,7 +59,7 @@ def page(k,title,h,intro,body,faq=[],area='Texas',kind=''):
  if area!='Texas' and not kind:
   description=local[area][0]+f', TX. Call {phone} to check mobile locksmith availability and request a quote.'
  P[k]=dict(title=title+' | TX Lock & Key',description=description,body=content,area=area,service=kind)
-gallery='<section><div class="eyebrow">From our team</div><h2>Our locksmith work</h2><div class="work">'+''.join(f'<a href="@ROOT@{slug(n)}/">{image(key)}{n} ↗</a>' for key,(_,_,_,n) in photos.items())+'</div></section>'
+gallery='<section><div class="eyebrow">From our team</div><h2>Our locksmith work</h2><div class="work">'+''.join(f'<a href="@ROOT@{slug(n)}/">{image(key)}{n} ↗</a>' for key,(_,_,n) in photos.items())+'</div></section>'
 quick=links('Popular local services',[(destination(n,c),n+' in '+c) for c,n in [('Denton','Car key replacement'),('Dallas','Car lockout'),('El Paso','Key fob programming')]])
 page('','Mobile Locksmith in Texas | 24/7 Dispatch','Texas locksmiths.<br><em>We come to you.</em>','Locked out? Lost your car keys? Call TX Lock &amp; Key for mobile locksmith service at your car, home or business.',cards+areas+quick+gallery,[('How much will my visit cost?','Location, time of day, labor and parts affect the total. Ask for the travel fee and a breakdown of the work before approving it.'),('What should I have ready?','For vehicle work, have your ID and proof of ownership available. For a home or business, be ready to show your authority to enter.')])
 page('services','Texas Locksmith Services','Locksmith services','Choose the problem that fits your situation. Call to check equipment, parts and appointment availability in your area.',''.join(links(n,[(slug(x[0]),x[0]) for x in S[i:j]]) for i,j,n,*_ in groups)+areas)
@@ -103,7 +103,7 @@ for k,v in P.items():
  folder.mkdir(exist_ok=True,parents=True)
  body=(header+'<main>'+v['body']+'</main>'+footer).replace('@ROOT@',root).replace('@ASSET@',root)
  (folder/'index.html').write_text(f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(v['title'])}</title><meta name="description" content="{html.escape(html.unescape(v['description']),quote=True)}"><link rel="stylesheet" href="{root}style.css"></head><body>{body}</body></html>''')
-for name in ['style.css','van.svg']:(D/name).write_bytes((T/name).read_bytes())
+for name in ['style.css','van.svg']+[key+'.jpg' for key in photos]:(D/name).write_bytes((T/name).read_bytes())
 (D/'.nojekyll').touch()
 with open('TX-Keywords.csv','w') as f:
  out=csv.writer(f);out.writerow(['Query','Target path','Basis'])

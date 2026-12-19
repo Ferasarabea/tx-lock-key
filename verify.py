@@ -38,8 +38,8 @@ for k,p in P.items():
  print('',end='')
 print('City, service, metadata, Maps links and review checks passed')
 from markets import plans, markets, destination
-from jobs import photos,source
-assert all(source(key) in P['']['body'] for key in photos)
+from jobs import photos
+assert all('@ASSET@'+key+'.jpg' in P['']['body'] for key in photos)
 assert len(plans)==8 and set(markets)=={'Denton','El Paso','Dallas'}
 for city in markets:
  hub='locksmith-'+city.lower().replace(' ','-')+'-tx'

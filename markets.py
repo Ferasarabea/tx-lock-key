@@ -266,7 +266,7 @@ def render(city,name,answer,links,article,slug,city_slug):
  job=next((key for key,photo in photos.items() if photo[-1]==name),None)
  if name=='Lock rekeying': job='keypad-deadbolt'
  if job:
-  direct=direct.replace('<div class="article">','<div class="with-photo"><div class="article">').replace('</section>',f'<figure>{image(job)}<figcaption>TX Lock &amp; Key · {photos[job][2]}</figcaption></figure></div></section>')
+  direct=direct.replace('<div class="article">','<div class="with-photo"><div class="article">').replace('</section>',f'<figure>{image(job)}<figcaption>TX Lock &amp; Key · {photos[job][1]}</figcaption></figure></div></section>')
  if city=='El Paso':
   items.append('A confirmed regional appointment in Mountain Time')
  checklist=''.join(f'<label><input type="checkbox"> <span>{escape(item)}</span></label>' for item in items)
