@@ -1,5 +1,5 @@
 """Build a production static site with an explicit canonical domain."""
-import sys,json,shutil,re,html
+import sys,json,shutil,re,html,hashlib
 from pathlib import Path
 from urllib.parse import urlsplit
 from content import MAP
@@ -11,6 +11,9 @@ P=json.loads((T/'pages.json').read_text())
 out=Path('dist')
 out.mkdir(exist_ok=True)
 for f in ['style.css','van.svg']+[key+'.jpg' for key in photos]:shutil.copy(T/f,out/f)
+style_hash=hashlib.sha256((T/"style.css").read_bytes()).hexdigest()[:12]
+style_url=f"/style-{style_hash}.css"
+shutil.copy(T/"style.css",out/style_url[1:])
 biz={'@type':'Locksmith','@id':base+'/#business','name':'TX Lock & Key LLC','url':base+'/','telephone':'+12105506890','sameAs':[MAP],'areaServed':[p['area']+', TX' for p in P.values() if p['area']!='Texas' and not p['service']]}
 urls=[]
 def url(k):return base+'/'+(k+'/' if k else '')
@@ -35,7 +38,7 @@ for k,p in P.items():
  page=f'''<!doctype html><html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{target}">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{target}"><meta property="og:type" content="website">
-<link rel="stylesheet" href="/style.css"><script type="application/ld+json">{ld}</script></head><body>{body}</body></html>'''
+<link rel="stylesheet" href="{style_url}"><script type="application/ld+json">{ld}</script></head><body>{body}</body></html>'''
  assert 'noindex' not in page and MAP in page and 'tel:+12105506890' in page and page.count('<h1>')==1
  assert json.loads(page.split('application/ld+json">')[1].split('</script>')[0])['@graph']==graph
  (out/k).mkdir(exist_ok=True)
