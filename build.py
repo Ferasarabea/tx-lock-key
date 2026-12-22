@@ -1,5 +1,6 @@
 from markets import plans, markets, cases, destination, render
 from jobs import photos, image
+import vehicle_guides as vehicles
 from content import reviews, local, guides, crumb
 from pathlib import Path
 import json,csv,html
@@ -54,15 +55,16 @@ def page(k,title,h,intro,body,faq=[],area='Texas',kind=''):
  content+='<section><div class="article"><h2>Common questions</h2>'+''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q,a in faq)+'</div></section>'+(reviews if not k else '')+'</div>'
  content='<div class="wrap">'+crumb(k,title,area,kind)+content.replace('</main>','</div>')
  description=intro
- if kind and area=='Texas':
+ if kind and area=='Texas' and k not in vehicles.topics:
   description=f'{kind} in Texas from TX Lock & Key. {S[idx][1]}. Call {phone} for mobile service, pricing and availability.'
  if area!='Texas' and not kind:
   description=local[area][0]+f', TX. Call {phone} to check mobile locksmith availability and request a quote.'
  P[k]=dict(title=title+' | TX Lock & Key',description=description,body=content,area=area,service=kind)
 gallery='<section><div class="eyebrow">From our team</div><h2>Our locksmith work</h2><div class="work">'+''.join(f'<a href="@ROOT@{slug(n)}/">{image(key)}{n} ↗</a>' for key,(_,_,n) in photos.items())+'</div></section>'
 quick=links('Popular local services',[(destination(n,c),n+' in '+c) for c,n in [('Denton','Car key replacement'),('Dallas','Car lockout'),('El Paso','Key fob programming')]])
-page('','Mobile Locksmith in Texas | 24/7 Dispatch','Texas locksmiths.<br><em>We come to you.</em>','Locked out? Lost your car keys? Call TX Lock &amp; Key for mobile locksmith service at your car, home or business.',cards+areas+quick+gallery,[('How much will my visit cost?','Location, time of day, labor and parts affect the total. Ask for the travel fee and a breakdown of the work before approving it.'),('What should I have ready?','For vehicle work, have your ID and proof of ownership available. For a home or business, be ready to show your authority to enter.')])
-page('services','Texas Locksmith Services','Locksmith services','Choose the problem that fits your situation. Call to check equipment, parts and appointment availability in your area.',''.join(links(n,[(slug(x[0]),x[0]) for x in S[i:j]]) for i,j,n,*_ in groups)+areas)
+page('','Texas Mobile Locksmith | Car Keys, Lockouts & Rekeying','Texas locksmiths.<br><em>We come to you.</em>','Locked out or lost your keys? We come to your car, home or business in Denton, Dallas and other Texas cities. Call 24/7 to check availability and get a quote.',cards+areas+quick+gallery,[('How much will my visit cost?','Location, time of day, labor and parts affect the total. Ask for the travel fee and a breakdown of the work before approving it.'),('What should I have ready?','For vehicle work, have your ID and proof of ownership available. For a home or business, be ready to show your authority to enter.')])
+P['']['body']=P['']['body'].replace('in Denton, Dallas and other Texas cities.', 'in <a class="textlink" href="@ROOT@locksmith-denton-tx/">Denton</a>, <a class="textlink" href="@ROOT@locksmith-dallas-tx/">Dallas</a> and <a class="textlink" href="@ROOT@service-areas/">other Texas cities</a>.')
+page('services','Texas Locksmith Services','Locksmith services','Choose the problem that fits your situation. Call to check equipment, parts and appointment availability in your area.',''.join(links(n,[(slug(x[0]),x[0]) for x in S[i:j]]) for i,j,n,*_ in groups)+vehicles.references(vehicles.topics,links)+areas)
 page('service-areas','Locksmith Service Areas in Texas','Where do you need help?','Choose your Texas city for local dispatch instructions. Our technicians travel to your location. Call to confirm coverage outside these areas.',areas+cards)
 page('about-us','About Our Texas Mobile Locksmith Team','TX Lock &amp; Key LLC','We’re a Texas mobile locksmith company. Our work ranges from replacing a lost car key in a parking lot to rekeying an office after a move.',article('How a visit works','First we identify your location and the lock or vehicle involved. Ask about travel charges, labor and parts when you call. At the appointment, show your authorization and review the work. Before the technician leaves, test each new key and remote together.')+cards)
 page('contact-us','Contact a Texas Locksmith | 24/7 Dispatch','Call a locksmith','Reach TX Lock &amp; Key at (210) 550-6890 for urgent lockouts or to arrange a scheduled visit. Call to confirm timing and the cost of a visit.',article('What to tell dispatch','Start with your city, ZIP code and a nearby landmark. For a car, include the year, make and model. For a building, describe the door, whether it closes, and whether a working key is available. Never share alarm codes or passwords.')+areas)
@@ -78,7 +80,17 @@ for c,p,a,s in C:
   local_links=[(destination(n,c),n) for n in plans]
   extra=[service_link(i) for i in ids.split(',') if S[int(i)][0] not in plans]
   choices=links('Locksmith services in '+c,local_links+extra)
- page(city(c),'Locksmith in '+c+', TX | Mobile Service','Locksmith in '+c+', TX',intro,answer(q1,a1)+choices+details+cards,[(q2,a2)],area=c)
+ title='Locksmith in '+c+', TX | Mobile Service'
+ first=answer(q1,a1)
+ faq=[(q2,a2)]
+ if c=='Denton':
+  title='Denton Locksmith | Car Keys, Lockouts & Rekeying'
+  intro='Need a mobile locksmith in Denton, TX? Call for lost car keys, car or apartment lockouts and home rekeying near UNT, TWU or the Square.'
+  first=answer('Locked out in Denton or missing the key?', 'If you can see the key inside the car, ask for a <a href="@ROOT@car-lockout-denton-tx/">car unlock</a>. If you lost your only key, ask for <a href="@ROOT@car-key-replacement-denton-tx/">car key replacement</a> and mention whether the vehicle also needs to be opened. For a locked apartment, check with the leasing office about authorized entry before booking a <a href="@ROOT@house-lockout/">house or apartment lockout</a>.')
+  faq.insert(0,(q1,a1))
+  details+=article('When a key problem looks like a dead battery', 'On a Denton call, our technician made a replacement key for a 2020 Chevrolet Traverse and jump-started its dead battery. If the dashboard lights up but the car cannot detect the fob, see the <a href="@ROOT@chevy-traverse-key-replacement/">Traverse remote checks</a>.</p><p>Parked at UNT with a dead vehicle battery? The university lists jump-starts through its <a href="https://transportation.unt.edu/guests.html">Motorist Assistance program</a> when staff are available. For a lost key, tell us the lot number, nearest vehicle entrance and whether you have a working spare.')
+ page(city(c),title,'Locksmith in '+c+', TX',intro,first+choices+details+cards,faq,area=c)
+ if c=='Denton': P[city(c)]['description']=intro
 for idx,(n,d,p,q,a,w) in enumerate(S):
  i,j,g,*_=next(x for x in groups if x[0]<=idx<x[1])
  issue,advice,price,target=guides[idx]
@@ -89,13 +101,32 @@ for idx,(n,d,p,q,a,w) in enumerate(S):
  locations=areas
  if n in plans:
   locations=links(n+' by city',[(destination(n,c) if c in markets else city(c),c+', TX') for c,*_ in C])
+ related_keys={
+  'automotive-locksmith':[vehicles.repair,vehicles.chevy,vehicles.ford],
+  'car-key-replacement':[vehicles.chevy,vehicles.ford,vehicles.repair],
+  'key-fob-programming':[vehicles.ford,vehicles.chevy,vehicles.repair],
+  'broken-key-extraction':[vehicles.repair],
+  'car-key-cutting':[vehicles.repair],
+ }.get(slug(n))
+ if related_keys: guide+=vehicles.references(related_keys,links)
  page(slug(n),n+' in Texas',n,p,guide+related+locations,[(q,a)],kind=n)
 for c in markets:
  assert set(cases[c])==set(plans)
  for n in plans:
   intro,body,faq=render(c,n,answer,links,article,slug,city)
   title=n+' in '+c+', TX'
-  page(destination(n,c),title,title,intro,body,faq,area=c,kind=n)
+  heading=title
+  if c=='Denton' and n=='Car key replacement':
+   title='Car Key Replacement in Denton, TX | Lost Keys & Fobs'
+   intro='Lost your only key in Denton? Call for mobile car key replacement, transponder cutting or key fob programming. Check availability before paying for a tow.'
+   body=body.replace('A new key alone can leave you stranded.', 'A new key alone can leave you stranded. <a href="@ROOT@chevy-traverse-key-replacement/">See how to check a Traverse remote warning.</a>')
+   body=body.replace('<section class="visit">', article('Spare key, damaged remote or all keys lost?', 'With a working spare, ask about on-site cutting and programming while the car is accessible. If the engine still starts and only the case or buttons failed, compare <a href="@ROOT@car-key-repair/">car key repair options</a> first. If you have no working key, tell us whether the car is locked and if a missing key also needs to be removed from its authorized set.')+'<section class="visit">')
+  if n=='Key fob programming':
+   body+=vehicles.references([vehicles.ford,vehicles.chevy],links)
+  if n=='Automotive locksmith':
+   body+=vehicles.references([vehicles.repair],links)
+  page(destination(n,c),title,heading,intro,body,faq,area=c,kind=n)
+vehicles.publish(page,answer,article,links)
 (T/'pages.json').write_text(json.dumps(P,ensure_ascii=False,indent=1))
 for k,v in P.items():
  root='../' if k else './'
@@ -118,4 +149,6 @@ with open('TX-Keywords.csv','w') as f:
   for t in [n]+w.split(','):
    for suffix in ['',' near me',' Texas']:add(t+suffix,slug(n))
    for c,*_ in C:add(t+' '+c+' TX',destination(n,c) if n in plans and c in markets else slug(n))
+ for k,terms in vehicles.topics.items():
+  for term in terms:add(term,k)
 print(len(P),len(seen))

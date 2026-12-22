@@ -1,9 +1,10 @@
 import re,json,xml.etree.ElementTree as ET
+from vehicle_guides import topics
 from pathlib import Path
 from html.parser import HTMLParser
 ET.parse('tx-lock-key/van.svg')
 P=json.load(open('tx-lock-key/pages.json'))
-assert len(P)==len(set(v['title'] for v in P.values()))==len(set(v['description'] for v in P.values()))==62
+assert len(P)==len(set(v['title'] for v in P.values()))==len(set(v['description'] for v in P.values()))==62+len(topics)
 count=0
 class Check(HTMLParser):
  def handle_starttag(self,t,a):
@@ -53,3 +54,12 @@ for city in markets:
    assert '@ROOT@'+path+'/' in P[key]['body']
    assert '@ROOT@'+key+'/' in row['body']
 print('Local guides, checklists, photos and two-way navigation checks passed')
+from csv import DictReader
+with open('TX-Keywords.csv') as handle:
+ targets={row['Query']:row['Target path'] for row in DictReader(handle)}
+for path,terms in topics.items():
+ assert all(targets[t.lower()]=='/'+path+'/' for t in terms)
+ assert sum('@ROOT@'+path+'/' in p['body'] for p in P.values())>=3
+ assert P[path]['service'] and P[path]['area']=='Texas'
+assert '@ROOT@locksmith-denton-tx/' in P['']['body'].split('<div class="band">')[0]
+print('Vehicle keyword mapping and internal links passed')
