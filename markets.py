@@ -1,7 +1,8 @@
 """Editorial content for local services. Each record is a distinct customer question."""
 from html import escape
 
-markets = ('Denton', 'Dallas', 'El Paso')
+from local_services import specialties, briefs
+markets = ('Denton', 'Dallas', 'El Paso', *briefs)
 # Keys refer to service names in the main service catalog.
 plans = {
  'Car key replacement': (
@@ -255,6 +256,9 @@ cases = {
  'Tell us whether the property is accessible through another authorized entrance. Entry and working on a cylinder without its current key may change the estimate.'),
 }}
 
+plans.update(specialties)
+cases.update(briefs)
+
 def destination(name,city):
  return (name+' '+city+' TX').lower().replace(' ','-')
 
@@ -267,13 +271,15 @@ def render(city,name,answer,links,article,slug,city_slug):
  if name=='Lock rekeying': job='keypad-deadbolt'
  if job:
   direct=direct.replace('<div class="article">','<div class="with-photo"><div class="article">').replace('</section>',f'<figure>{image(job)}<figcaption>TX Lock &amp; Key · {photos[job][1]}</figcaption></figure></div></section>')
+ if city=='Tyler':
+  items.append('A confirmed East Texas appointment and travel fee')
  if city=='El Paso':
   items.append('A confirmed regional appointment in Mountain Time')
  checklist=''.join(f'<label><input type="checkbox"> <span>{escape(item)}</span></label>' for item in items)
  prep=f'''<section class="visit"><div><div class="eyebrow">{label} · {city}</div><h2>What affects the quote?</h2><p>{price}</p>
  <h3>Before the visit ends</h3><p>{test}</p></div>
  <fieldset><legend>Call checklist</legend>{checklist}<small>Check items as you go. Nothing is sent.</small></fieldset></section>'''
- related_links=[(destination(n,city),n+' in '+city) for n in related]
+ related_links=[(destination(n,city),n+' in '+city) if n in cases[city] else (slug(n),n) for n in related]
  related_links.extend([(slug(name),name+' across Texas'),(city_slug(city),'All '+city+' locksmith services')])
  if name=='Commercial locksmith': related_links+= [('commercial-rekeying','Commercial rekeying'),('storefront-door-locks','Storefront door locks')]
  if name=='Emergency locksmith': related_links+=[('after-break-in-lock-repair','After break-in lock repair')]

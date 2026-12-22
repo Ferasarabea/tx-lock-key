@@ -46,7 +46,7 @@ def page(k,title,h,intro,body,faq=[],area='Texas',kind=''):
  other='<a class="textlink" href="@ROOT@services/">Our services ↓</a>' if k!='services' else '<a class="textlink" href="@ROOT@service-areas/">Find your city ↗</a>'
  if kind and area!='Texas':
   other=f'<a class="textlink" href="@ROOT@{city(area)}/">All {area} services ↗</a>'
-  if area=='El Paso':label='El Paso, TX · Call ahead'
+  if area in ('El Paso','Tyler'):label=area+', TX · Call ahead'
  if k in basics:
   block=answer(*basics[k])
   body=body.replace(areas,block+areas) if not k else block+body
@@ -77,8 +77,8 @@ for c,p,a,s in C:
  choices=links('Locksmith services in '+c,[service_link(i) for i in ids.split(',')])
  intro='TX Lock &amp; Key LLC offers '+focus[0].lower()+focus[1:]+'. Call to confirm '+('regional scheduling' if c in ['El Paso','Tyler'] else 'availability')+' and the cost of a visit to your ZIP code.'
  if c in markets:
-  local_links=[(destination(n,c),n) for n in plans]
-  extra=[service_link(i) for i in ids.split(',') if S[int(i)][0] not in plans]
+  local_links=[(destination(n,c),n) for n in cases[c]]
+  extra=[service_link(i) for i in ids.split(',') if S[int(i)][0] not in cases[c]]
   choices=links('Locksmith services in '+c,local_links+extra)
  title='Locksmith in '+c+', TX | Mobile Service'
  first=answer(q1,a1)
@@ -100,7 +100,7 @@ for idx,(n,d,p,q,a,w) in enumerate(S):
  guide+=article('What affects the quote?',price+' <a href="@ROOT@contact-us/">Contact dispatch ↗</a>')
  locations=areas
  if n in plans:
-  locations=links(n+' by city',[(destination(n,c) if c in markets else city(c),c+', TX') for c,*_ in C])
+  locations=links(n+' by city',[(destination(n,c) if n in cases.get(c,{}) else city(c),c+', TX') for c,*_ in C])
  related_keys={
   'automotive-locksmith':[vehicles.repair,vehicles.chevy,vehicles.ford],
   'car-key-replacement':[vehicles.chevy,vehicles.ford,vehicles.repair],
@@ -111,8 +111,8 @@ for idx,(n,d,p,q,a,w) in enumerate(S):
  if related_keys: guide+=vehicles.references(related_keys,links)
  page(slug(n),n+' in Texas',n,p,guide+related+locations,[(q,a)],kind=n)
 for c in markets:
- assert set(cases[c])==set(plans)
- for n in plans:
+ assert set(cases[c])<=set(plans)
+ for n in cases[c]:
   intro,body,faq=render(c,n,answer,links,article,slug,city)
   title=n+' in '+c+', TX'
   heading=title
@@ -148,7 +148,7 @@ with open('TX-Keywords.csv','w') as f:
  for n,*_,w in S:
   for t in [n]+w.split(','):
    for suffix in ['',' near me',' Texas']:add(t+suffix,slug(n))
-   for c,*_ in C:add(t+' '+c+' TX',destination(n,c) if n in plans and c in markets else slug(n))
+   for c,*_ in C:add(t+' '+c+' TX',destination(n,c) if n in cases.get(c,{}) else slug(n))
  for k,terms in vehicles.topics.items():
   for term in terms:add(term,k)
 print(len(P),len(seen))

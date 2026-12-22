@@ -1,10 +1,11 @@
 import re,json,xml.etree.ElementTree as ET
 from vehicle_guides import topics
+from markets import cases
 from pathlib import Path
 from html.parser import HTMLParser
 ET.parse('tx-lock-key/van.svg')
 P=json.load(open('tx-lock-key/pages.json'))
-assert len(P)==len(set(v['title'] for v in P.values()))==len(set(v['description'] for v in P.values()))==62+len(topics)
+assert len(P)==len(set(v['title'] for v in P.values()))==len(set(v['description'] for v in P.values()))==38+len(topics)+sum(map(len,cases.values()))
 count=0
 class Check(HTMLParser):
  def handle_starttag(self,t,a):
@@ -41,10 +42,11 @@ print('City, service, metadata, Maps links and review checks passed')
 from markets import plans, markets, destination
 from jobs import photos
 assert all('@ASSET@'+key+'.jpg' in P['']['body'] for key in photos)
-assert len(plans)==8 and set(markets)=={'Denton','El Paso','Dallas'}
+assert set(markets)==set(local)==set(cases)
+assert all(len(s)>=4 for s in cases.values())
 for city in markets:
  hub='locksmith-'+city.lower().replace(' ','-')+'-tx'
- for n in plans:
+ for n in cases[city]:
   path=destination(n,city)
   parent=n.lower().replace(' ','-')
   row=P[path]
