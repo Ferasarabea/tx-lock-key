@@ -83,6 +83,15 @@ for c,p,a,s in C:
  title='Locksmith in '+c+', TX | Mobile Service'
  first=answer(q1,a1)
  faq=[(q2,a2)]
+ if c=='Aubrey':
+  title='Locksmith in Aubrey, TX | Car Keys, Lockouts & Rekeying'
+  intro='Need a mobile locksmith in Aubrey, TX? Call for a car or house lockout, a replacement car key or a home rekey. Confirm the trip fee and arrival window by phone.'
+  first=answer('Locked out in Aubrey? Here’s what to ask for',
+   'If you can see your working key on the seat, ask for a <a href="@ROOT@car-lockout-aubrey-tx/">car unlock</a>. If the key is gone and you have no spare, request <a href="@ROOT@car-key-replacement-aubrey-tx/">a replacement key that starts the car</a>. Tell us if the car also needs to be opened so we can check parts and equipment before the trip.</p><p>For a <a href="@ROOT@house-lockout/">house or apartment lockout</a>, tell us whether the door has a keyed knob, a separate deadbolt or a keypad. If your ID is inside, ask how to verify permission to enter when you call.')
+  details=article('Which entrance should the technician use?',
+   'Near US 377 and FM 428, give the closest cross street and tell us where the vehicle or door actually is. For a home under construction, a map pin may lead to the sales office. Give the subdivision name and the nearest signed street. For a shop behind a house, specify the driveway and arrange for someone to meet us at the gate.')+article('What goes into an Aubrey locksmith quote?',
+   'Start with the trip fee for your location and ask about after-hours charges. For a lost car key, give the year, make, model and ignition type. Confirm whether the total includes cutting, programming and a backup blade.</p><p>For a home, count keyed cylinders. A front door with a keyed knob and deadbolt plus one keyed garage entry can mean three cylinders across two doors. Ask for the price to <a href="@ROOT@lock-rekeying-aubrey-tx/">rekey those locks</a> and make the copies you need. If a builder keypad is also changing hands, ask about <a href="@ROOT@smart-lock-installation-aubrey-tx/">keypad fit and account transfer</a> separately.')
+  faq=[(q1,a1),('My remote unlocks the car but it won’t start. Do I need a new key?', 'Tell us what the dashboard shows and whether a spare starts the vehicle. A remote button, a damaged blade and an unrecognized chip can cause different problems. Review <a href="@ROOT@car-key-repair/">car key repair options</a> before ordering another remote.'),(q2,a2)]
  if c=='Denton':
   title='Denton Locksmith | Car Keys, Lockouts & Rekeying'
   intro='Need a mobile locksmith in Denton, TX? Call for lost car keys, car or apartment lockouts and home rekeying near UNT, TWU or the Square.'
@@ -90,7 +99,7 @@ for c,p,a,s in C:
   faq.insert(0,(q1,a1))
   details+=article('When a key problem looks like a dead battery', 'On a Denton call, our technician made a replacement key for a 2020 Chevrolet Traverse and jump-started its dead battery. If the dashboard lights up but the car cannot detect the fob, see the <a href="@ROOT@chevy-traverse-key-replacement/">Traverse remote checks</a>.</p><p>Parked at UNT with a dead vehicle battery? The university lists jump-starts through its <a href="https://transportation.unt.edu/guests.html">Motorist Assistance program</a> when staff are available. For a lost key, tell us the lot number, nearest vehicle entrance and whether you have a working spare.')
  page(city(c),title,'Locksmith in '+c+', TX',intro,first+choices+details+cards,faq,area=c)
- if c=='Denton': P[city(c)]['description']=intro
+ if c in ('Denton','Aubrey'): P[city(c)]['description']=intro
 for idx,(n,d,p,q,a,w) in enumerate(S):
  i,j,g,*_=next(x for x in groups if x[0]<=idx<x[1])
  issue,advice,price,target=guides[idx]
