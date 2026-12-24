@@ -83,6 +83,17 @@ for c,p,a,s in C:
  title='Locksmith in '+c+', TX | Mobile Service'
  first=answer(q1,a1)
  faq=[(q2,a2)]
+ if c=='El Paso':
+  title='Locksmith in El Paso, TX | Mobile Car Keys & Lockouts'
+  intro='Need a mobile locksmith in El Paso, TX? Call ahead for regional scheduling, a Mountain Time appointment and a quote for lost car keys, lockouts or rekeying.'
+  first=answer('Can a mobile locksmith come to my location in El Paso?',
+   'Call with your ZIP code and the nearest cross street to check the next available visit. Our phone line is open 24/7. Before you wait by the car or arrange building access, confirm when a technician can reach you.</p><p>If your working key is inside the car, ask for a <a href="@ROOT@car-lockout-el-paso-tx/">car unlock</a>. If you lost the only key, request <a href="@ROOT@car-key-replacement-el-paso-tx/">a replacement that starts the car</a>. Tell us if the doors are locked too. Ask for a quote that covers both entry and a working key.')
+  details=article('Lost your car keys at El Paso International Airport?',
+   'Where you last had them matters. For keys left at the gate or on the plane, contact your airline. For the security checkpoint, contact TSA. For a shuttle or another airport location, use the main number in the <a href="https://elpasointernationalairport.com/contact/faqs">El Paso airport lost-item instructions</a>.</p><p>If the keys are still missing, check whether someone can bring a spare. For a rental, contact the rental company before authorizing work. For your own car, have your ID and proof of ownership ready and confirm where a service vehicle can enter the lot.')+details
+  details+=article('How much will the mobile visit cost?',
+   'Ask for the trip fee to your part of El Paso and any after-hours charge. For a car key, give the year, make, model and ignition type. Ask whether the quote includes unlocking the car, cutting the blade and <a href="@ROOT@key-fob-programming-el-paso-tx/">programming the fob</a>. If you still have a working key, say so before requesting a price.</p><p>For a home, tell us whether you need <a href="@ROOT@residential-locksmith-el-paso-tx/">help getting inside</a> or want old keys to stop working. For a <a href="@ROOT@lock-rekeying-el-paso-tx/">rekey after a move</a>, count each keyed lock, including separate deadbolts, and say how many new keys you need.')
+  faq=[('My car has no power at UTEP. Do I need a new fob?',
+        'A dark dashboard and unresponsive power locks can point to a dead vehicle battery. <a href="https://www.utep.edu/police/police-services/motor-vehicle-assistance.html">UTEP Police Motor Vehicle Assistance</a> lists jump-start help. If the dash lights up but shows “Key not detected,” tell us the exact message and whether a spare starts the car before ordering a fob.'),(q1,a1),(q2,a2)]
  if c=='Aubrey':
   title='Locksmith in Aubrey, TX | Car Keys, Lockouts & Rekeying'
   intro='Need a mobile locksmith in Aubrey, TX? Call for a car or house lockout, a replacement car key or a home rekey. Confirm the trip fee and arrival window by phone.'
@@ -99,7 +110,7 @@ for c,p,a,s in C:
   faq.insert(0,(q1,a1))
   details+=article('When a key problem looks like a dead battery', 'On a Denton call, our technician made a replacement key for a 2020 Chevrolet Traverse and jump-started its dead battery. If the dashboard lights up but the car cannot detect the fob, see the <a href="@ROOT@chevy-traverse-key-replacement/">Traverse remote checks</a>.</p><p>Parked at UNT with a dead vehicle battery? The university lists jump-starts through its <a href="https://transportation.unt.edu/guests.html">Motorist Assistance program</a> when staff are available. For a lost key, tell us the lot number, nearest vehicle entrance and whether you have a working spare.')
  page(city(c),title,'Locksmith in '+c+', TX',intro,first+choices+details+cards,faq,area=c)
- if c in ('Denton','Aubrey'): P[city(c)]['description']=intro
+ if c in ('Denton','Aubrey','El Paso'): P[city(c)]['description']=intro
 for idx,(n,d,p,q,a,w) in enumerate(S):
  i,j,g,*_=next(x for x in groups if x[0]<=idx<x[1])
  issue,advice,price,target=guides[idx]
