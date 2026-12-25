@@ -83,6 +83,14 @@ for c,p,a,s in C:
  title='Locksmith in '+c+', TX | Mobile Service'
  first=answer(q1,a1)
  faq=[(q2,a2)]
+ if c=='Fort Worth':
+  title='Locksmith in Fort Worth, TX | Keys, Lockouts & Rekeys'
+  intro='Call a mobile locksmith in Fort Worth for a car or house lockout, a lost key or a move-in rekey. Check the trip fee and arrival window for your address.'
+  first=answer('What if my car and house keys were on the same ring?',
+   'Start with where you’re stranded. If you can get a spare car key but still can’t enter your home, ask for a <a href="@ROOT@house-lockout/">house lockout</a>. If no spare starts the car, ask about <a href="@ROOT@car-key-replacement-fort-worth-tx/">mobile car key replacement</a> at the vehicle. Give both locations if the car is away from home and ask whether a second trip fee applies.</p><p>Getting inside won’t stop the missing house key from working. If you’re concerned about who might have it, ask about <a href="@ROOT@lock-rekeying-fort-worth-tx/">rekeying your Fort Worth home</a>. For a rental, check with the property manager before changing the locks.')
+  details+=article('How do I compare two locksmith quotes?',
+   'For a <a href="@ROOT@car-lockout-fort-worth-tx/">car lockout in the Stockyards</a>, ask whether the price includes travel, entry and any parking charge. If the key is in the trunk, mention it before booking.</p><p>For a <a href="@ROOT@commercial-rekeying-fort-worth-tx/">storefront or office rekey</a> near Sundance Square, count the keyed cylinders and copies needed for each shift. Check with management about keeping the building’s master key working. Compare estimates for the same door list, visit time and number of keys.')
+  faq.insert(0,(q1,a1))
  if c=='El Paso':
   title='Locksmith in El Paso, TX | Mobile Car Keys & Lockouts'
   intro='Need a mobile locksmith in El Paso, TX? Call ahead for regional scheduling, a Mountain Time appointment and a quote for lost car keys, lockouts or rekeying.'
@@ -110,7 +118,7 @@ for c,p,a,s in C:
   faq.insert(0,(q1,a1))
   details+=article('When a key problem looks like a dead battery', 'On a Denton call, our technician made a replacement key for a 2020 Chevrolet Traverse and jump-started its dead battery. If the dashboard lights up but the car cannot detect the fob, see the <a href="@ROOT@chevy-traverse-key-replacement/">Traverse remote checks</a>.</p><p>Parked at UNT with a dead vehicle battery? The university lists jump-starts through its <a href="https://transportation.unt.edu/guests.html">Motorist Assistance program</a> when staff are available. For a lost key, tell us the lot number, nearest vehicle entrance and whether you have a working spare.')
  page(city(c),title,'Locksmith in '+c+', TX',intro,first+choices+details+cards,faq,area=c)
- if c in ('Denton','Aubrey','El Paso'): P[city(c)]['description']=intro
+ if c in ('Denton','Aubrey','El Paso','Fort Worth'): P[city(c)]['description']=intro
 for idx,(n,d,p,q,a,w) in enumerate(S):
  i,j,g,*_=next(x for x in groups if x[0]<=idx<x[1])
  issue,advice,price,target=guides[idx]
@@ -136,6 +144,12 @@ for c in markets:
   intro,body,faq=render(c,n,answer,links,article,slug,city)
   title=n+' in '+c+', TX'
   heading=title
+  if c=='Fort Worth' and n=='Car key replacement':
+   title='Car Key Replacement in Fort Worth, TX | Lost Keys & Fobs'
+   body+=article('Left your car keys on a Trinity Metro bus or train?',
+    'Check the <a href="https://ridetrinitymetro.org/wp-content/uploads/2026/10/Rider-Guidelines-October-2026.pdf">Trinity Metro lost and found instructions (PDF)</a>. The agency says recovered items are usually available the next business day. Ask about your keys before making a trip to collect them.</p><p>If you need to drive sooner, give us the station and parking entrance where the car is parked, even if you’re calling from a different stop. Check when you can meet the technician with ID and proof of ownership. If a spare is on its way, ask whether it makes sense to wait for it.')
+   faq.insert(0,('Does the replacement price include a key that starts the engine?',
+    'Ask for the total for a tested, working key. A cut blade may open the door while the car still needs a programmed <a href="@ROOT@transponder-keys/">transponder chip</a>. For a push-button start, ask whether the price covers the remote, <a href="@ROOT@key-fob-programming/">pairing it with the car</a> and cutting the emergency blade.'))
   if c=='Denton' and n=='Car key replacement':
    title='Car Key Replacement in Denton, TX | Lost Keys & Fobs'
    intro='Lost your only key in Denton? Call for mobile car key replacement, transponder cutting or key fob programming. Check availability before paying for a tow.'

@@ -28,11 +28,11 @@ specialties = {
 briefs = {
 'Fort Worth': {
 'Car key replacement': (
- 'Lost your only car key in Fort Worth? Check mobile cutting, chip programming and smart key availability for the vehicle where it is parked.',
- 'Can a locksmith make a key for a work truck at the job site?',
- 'For supported vehicles we can cut and program a replacement on site. Identify the exact truck by year, model and ignition type. A fleet number helps your office find the right registration and spare, but we also need someone authorized to approve the work.',
+ 'Lost your only car key in Fort Worth? Call with the year, make and model for a mobile quote covering entry, key cutting and fob programming where needed.',
+ 'Can you replace my car key without the original?',
+ 'Yes, for supported vehicles we can make a working key where the car is parked. Tell us whether you turn a key or press a start button, whether the car is locked and whether any spare still starts it. We’ll check the parts and equipment for your vehicle before you arrange a tow.</p><p>If you see your working key inside the car, start with a <a href="@ROOT@car-lockout-fort-worth-tx/">Fort Worth car unlock</a>. If you have the key and it starts the car but the buttons broke, ask about <a href="@ROOT@car-key-repair/">repairing the remote</a> before buying a replacement.',
  'Before sending a key technician to a Fort Worth job site',
- 'For a truck parked inside a fenced yard along I-35W, give the visitor gate and the name of the supervisor who can admit the technician. If the truck has a separate service body, check whether the lost ring also held toolbox keys. A new ignition key may leave those compartments locked.',
+ 'For a truck inside a fenced yard along I-35W, give the visitor gate and arrange for a supervisor to meet the technician. Have the fleet office match the unit number to the registration, check for a spare and confirm who can approve the work. If the lost ring also held toolbox keys, ask about those separately. A new ignition key may leave the compartments locked.',
  'Can the office bring a working spare after I book?',
  'Call dispatch as soon as it turns up. If that key starts the truck, ask whether the visit can be changed to spare-key duplication and what the revised total would be.'),
 'Car lockout': (
