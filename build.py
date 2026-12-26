@@ -83,6 +83,16 @@ for c,p,a,s in C:
  title='Locksmith in '+c+', TX | Mobile Service'
  first=answer(q1,a1)
  faq=[(q2,a2)]
+ if c=='Dallas':
+  title='Locksmith in Dallas, TX | Car Keys, Lockouts & Rekeying'
+  intro='Need a mobile locksmith in Dallas? Call for a car or apartment lockout, a replacement key or an office rekey. Ask for the trip fee and arrival window.'
+  first=answer('Locked out in Dallas? Which key is missing?',
+   'If the car key is on the seat, ask for a <a href="@ROOT@car-lockout-dallas-tx/">car unlock</a>. If you lost the only key that starts the car, ask for <a href="@ROOT@car-key-replacement-dallas-tx/">a replacement key or fob</a>. Give the year, make, model and start type so we can check parts before the trip.</p><p>At an apartment, tell us which door is keeping you out. A missing garage pass or lobby fob is usually a question for management. If you can reach your unit but the front door is locked, ask about <a href="@ROOT@house-lockout/">apartment entry</a> and what you can show if your ID is inside.')
+  details+=article('Lost your keys at Dallas Love Field?',
+   'For keys left in the terminal or at the security checkpoint, check <a href="https://www.dallas-lovefield.com/passenger-services/lost-and-found">Love Field Lost and Found</a>. For a key left on the plane or jet bridge, contact the airline.</p><p>If you need help at the car, note the garage letter, level and row. Garages A and B have less clearance upstairs than on the ground floor. Tell dispatch the posted height at the ramp to your level so we can check vehicle access before you book.')
+  details+=article('What should a Dallas locksmith quote include?',
+   'Ask for the trip fee, any parking or after-hours charge and the labor for the specific door. For a new car key, check whether entry, cutting and <a href="@ROOT@key-fob-programming-dallas-tx/">fob programming</a> are included. If a spare starts the car, mention it before requesting an all-keys-lost price.</p><p>For a <a href="@ROOT@lock-rekeying-dallas-tx/">home rekey</a>, count the keyholes on each door. For an <a href="@ROOT@commercial-locksmith-dallas-tx/">office move or staff change</a>, check which locks the building manages before paying for a visit.')
+  faq.insert(0,(q1,a1))
  if c=='Fort Worth':
   title='Locksmith in Fort Worth, TX | Keys, Lockouts & Rekeys'
   intro='Call a mobile locksmith in Fort Worth for a car or house lockout, a lost key or a move-in rekey. Check the trip fee and arrival window for your address.'
@@ -118,7 +128,7 @@ for c,p,a,s in C:
   faq.insert(0,(q1,a1))
   details+=article('When a key problem looks like a dead battery', 'On a Denton call, our technician made a replacement key for a 2020 Chevrolet Traverse and jump-started its dead battery. If the dashboard lights up but the car cannot detect the fob, see the <a href="@ROOT@chevy-traverse-key-replacement/">Traverse remote checks</a>.</p><p>Parked at UNT with a dead vehicle battery? The university lists jump-starts through its <a href="https://transportation.unt.edu/guests.html">Motorist Assistance program</a> when staff are available. For a lost key, tell us the lot number, nearest vehicle entrance and whether you have a working spare.')
  page(city(c),title,'Locksmith in '+c+', TX',intro,first+choices+details+cards,faq,area=c)
- if c in ('Denton','Aubrey','El Paso','Fort Worth'): P[city(c)]['description']=intro
+ if c in ('Denton','Aubrey','El Paso','Fort Worth','Dallas'): P[city(c)]['description']=intro
 for idx,(n,d,p,q,a,w) in enumerate(S):
  i,j,g,*_=next(x for x in groups if x[0]<=idx<x[1])
  issue,advice,price,target=guides[idx]
@@ -144,6 +154,10 @@ for c in markets:
   intro,body,faq=render(c,n,answer,links,article,slug,city)
   title=n+' in '+c+', TX'
   heading=title
+  if c=='Dallas' and n=='Commercial locksmith':
+   title='Commercial Locksmith Dallas | Office & Storefront Locks'
+   faq.insert(0,('Will rekeying fix a storefront door that won’t latch?',
+    'Rekeying changes which key operates the lock. If the bolt turns with the door open but binds when closed, ask for a <a href="@ROOT@storefront-door-locks/">storefront door assessment</a>. If the exit bar sticks or fails to release, mention that first and request <a href="@ROOT@panic-bar-repair/">panic bar service</a>.'))
   if c=='Fort Worth' and n=='Car key replacement':
    title='Car Key Replacement in Fort Worth, TX | Lost Keys & Fobs'
    body+=article('Left your car keys on a Trinity Metro bus or train?',

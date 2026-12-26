@@ -173,11 +173,11 @@ cases = {
  'Can I give a dog walker temporary access?',
  'Some models support scheduled codes. Ask whether the feature works locally or needs a connected hub. Set the code yourself and test how to revoke it. Keep your administrator code private.'),
 'Commercial locksmith': (
- 'Dallas commercial locksmith service for staff changes, office suites and storefront doors. Plan who keeps access before authorizing new keys.',
+ 'Need a commercial locksmith in Dallas? Call for office lockouts, suite rekeying or storefront lock repair. Get a quote by door before a tenant handover.',
  'Do we need to rekey the whole office when a key goes missing?',
  'Start with the doors the missing key can open. A suite key may affect just one cylinder. A master key can affect multiple tenants or floors. Have the building manager confirm the scope before requesting work.',
  'Handing over a North Dallas office suite',
- 'Make three lists for the suite entrance, interior rooms and building-controlled doors. Assign a contact to each list. Have management deactivate lost badges separately, then schedule the cylinder work before the incoming team collects its copies.',
+ 'For a <a href="@ROOT@commercial-rekeying/">tenant rekey</a>, walk the suite with the person approving the work. Mark each door as tenant-controlled or building-controlled. Ask which keys should stop working, who needs new copies and whether a <a href="@ROOT@master-key-systems/">building master key</a> must still open the door.</p><p>Report missing badges to the building separately. If a team is simply locked out and all keys are accounted for, ask about <a href="@ROOT@office-lockout/">office entry</a> before ordering a lock change.',
  'Can we keep the landlord’s master key working?',
  'Ask the system owner to identify the authorized provider and keying requirements. Restricted systems may need documentation or an approved supplier. Do not send key codes in an open message.'),
 'Lock rekeying': (
@@ -275,6 +275,16 @@ def render(city,name,answer,links,article,slug,city_slug):
   items.append('A confirmed East Texas appointment and travel fee')
  if city=='El Paso':
   items.append('A confirmed regional appointment in Mountain Time')
+ if city=='Dallas' and name=='Commercial locksmith':
+  items=['Property manager approval and vendor check-in instructions',
+         'Suite doors, interior rooms and shared entrances listed separately',
+         'Keys to retire, copies to issue and any master key requirements',
+         'Handover time and the person who will test and sign for the keys']
+  note+=('</p><h3>How should a corporate real estate team request a locksmith quote?</h3><p>'
+         'Use one line per door. Record its location, what happens when you use it, the change you want and who should have access afterward. For a multi-site request, group the doors by address and ask for a trip charge per site. Keep key codes and badge numbers out of the request.</p><p>'
+         '<strong>Work order template</strong><br>Site and suite ___ · Door ___<br>Current problem ___ · Requested work ___<br>Who needs access ___ · Copies needed ___<br>Approved work window ___ · On-site contact ___</p><p>'
+         'For a downtown Dallas tower, confirm the vendor entrance, service elevator hours and whether management requires its own locksmith. A suite number alone may get the technician to the lobby without permission to reach your floor.</p><h3>Changing showroom keys at Dallas Market Center?</h3><p>'
+         'Start with the <a href="https://www.dallasmarketcenter.com/become-an-exhibitor/onsite-resources/">Dallas Market Center exhibitor work order</a>. The center handles requests for showroom lock and key changes through that system. Check with Operations before arranging an outside visit.')
  checklist=''.join(f'<label><input type="checkbox"> <span>{escape(item)}</span></label>' for item in items)
  prep=f'''<section class="visit"><div><div class="eyebrow">{label} · {city}</div><h2>What affects the quote?</h2><p>{price}</p>
  <h3>Before the visit ends</h3><p>{test}</p></div>
