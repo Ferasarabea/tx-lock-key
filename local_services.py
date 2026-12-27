@@ -96,11 +96,11 @@ briefs = {
 },
 'Tyler': {
 'Car key replacement': (
- 'Lost a car key in Tyler, TX? Call ahead for East Texas scheduling and confirm whether a replacement chip key or smart fob is available for your vehicle.',
- 'Can I arrange a replacement key for a family member’s vehicle in Tyler?',
- 'Call with the vehicle year, make, model and start type. If the registered owner cannot meet the technician, confirm what authorization and documents will be accepted before arranging a regional visit. Having a family member place the call does not establish ownership.',
+ 'Lost your car keys in Tyler, TX? Call ahead for East Texas scheduling, key fob replacement or programming. Confirm parts, travel cost and a time to meet.',
+ 'Do I need a replacement key or just key fob programming?',
+ 'If every key is missing, you’ll need a compatible replacement. Give us the vehicle year, make, model and whether you turn a key or press a button. Tell us if the car is locked too.</p><p>If you already bought a remote, ask us to check its part number before scheduling <a href="@ROOT@key-fob-programming/">key fob programming</a>. Matching buttons alone don’t establish compatibility. If your current key still starts the car but the buttons are damaged, compare <a href="@ROOT@car-key-repair/">remote repair</a> with replacement.',
  'When a vehicle is parked at a Tyler medical center',
- 'Identify the facility, garage or surface lot and nearest vehicle entrance. Ask the parking office where a technician can meet the authorized driver and whether on-site work is permitted. You only need to share parking and access details. Keep medical information private.',
+ 'At CHRISTUS Mother Frances Hospital, the <a href="https://www.christushealth.org/-/media/christus-health/locations/files/maps/tmfcampusmappatients.ashx#page=2">Tyler campus map (PDF)</a> shows several public parking areas. Match the lot to its nearest vehicle entrance. Ask the parking office where a technician can meet you and whether work is allowed there. Share the lot and vehicle details, not any medical information.</p><h3>Lost a key on the UT Tyler campus?</h3><p>Check <a href="https://www.uttyler.edu/offices/police/lostandfound/">UT Tyler Police Lost and Found</a> before ordering another key. Describe the remote, key ring and distinctive tags. If the original turns up after you book, call before the technician travels so you can discuss whether you still need a spare.',
  'What if the vehicle has been parked for several weeks?',
  'Mention any weak lights or unresponsive dashboard along with the missing key. A vehicle power problem may need attention before a new remote can be tested.'),
 'Car lockout': (

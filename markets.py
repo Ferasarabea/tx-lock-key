@@ -273,6 +273,10 @@ def render(city,name,answer,links,article,slug,city_slug):
   direct=direct.replace('<div class="article">','<div class="with-photo"><div class="article">').replace('</section>',f'<figure>{image(job)}<figcaption>TX Lock &amp; Key · {photos[job][1]}</figcaption></figure></div></section>')
  if city=='Tyler':
   items.append('A confirmed East Texas appointment and travel fee')
+  if name=='Car key replacement':
+   items.append('Part number for a remote you bought, plus all working keys')
+   price='Ask for the East Texas trip fee and a total for one key that starts the car. Check whether entry, a cut backup blade and programming are included. If you supply the fob, ask what you would owe if it cannot be paired.'
+   test='Keep the original spare away from the car while you test the new fob. Check the door buttons and engine start, then repeat with the spare. Test the backup blade separately if supplied.'
  if city=='El Paso':
   items.append('A confirmed regional appointment in Mountain Time')
  if city=='Dallas' and name=='Commercial locksmith':

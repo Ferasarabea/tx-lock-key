@@ -46,7 +46,8 @@ def page(k,title,h,intro,body,faq=[],area='Texas',kind=''):
  other='<a class="textlink" href="@ROOT@services/">Our services ↓</a>' if k!='services' else '<a class="textlink" href="@ROOT@service-areas/">Find your city ↗</a>'
  if kind and area!='Texas':
   other=f'<a class="textlink" href="@ROOT@{city(area)}/">All {area} services ↗</a>'
-  if area in ('El Paso','Tyler'):label=area+', TX · Call ahead'
+ if area=='Tyler' or (area=='El Paso' and kind):
+  label=area+', TX · Call ahead'
  if k in basics:
   block=answer(*basics[k])
   body=body.replace(areas,block+areas) if not k else block+body
@@ -55,10 +56,8 @@ def page(k,title,h,intro,body,faq=[],area='Texas',kind=''):
  content+='<section><div class="article"><h2>Common questions</h2>'+''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q,a in faq)+'</div></section>'+(reviews if not k else '')+'</div>'
  content='<div class="wrap">'+crumb(k,title,area,kind)+content.replace('</main>','</div>')
  description=intro
- if kind and area=='Texas' and k not in vehicles.topics:
+ if kind and area=='Texas' and k not in vehicles.topics and k!='car-key-replacement':
   description=f'{kind} in Texas from TX Lock & Key. {S[idx][1]}. Call {phone} for mobile service, pricing and availability.'
- if area!='Texas' and not kind:
-  description=local[area][0]+f', TX. Call {phone} to check mobile locksmith availability and request a quote.'
  P[k]=dict(title=title+' | TX Lock & Key',description=description,body=content,area=area,service=kind)
 gallery='<section><div class="eyebrow">From our team</div><h2>Our locksmith work</h2><div class="work">'+''.join(f'<a href="@ROOT@{slug(n)}/">{image(key)}{n} ↗</a>' for key,(_,_,n) in photos.items())+'</div></section>'
 quick=links('Popular local services',[(destination(n,c),n+' in '+c) for c,n in [('Denton','Car key replacement'),('Dallas','Car lockout'),('El Paso','Key fob programming')]])
@@ -83,6 +82,24 @@ for c,p,a,s in C:
  title='Locksmith in '+c+', TX | Mobile Service'
  first=answer(q1,a1)
  faq=[(q2,a2)]
+ if c=='Tyler':
+  title='Locksmith in Tyler, TX | Car Keys, Rekeying & Lockouts'
+  intro='Call ahead for a mobile locksmith in Tyler, TX. Confirm East Texas scheduling and the trip fee for car keys, lockouts, home rekeying or storefront repairs.'
+  first=answer('Can a locksmith come to my location in Tyler today?',
+   'Call with your ZIP code, a nearby intersection and the time you can meet us. The phone line is open 24/7, but East Texas visits depend on the regional schedule. Confirm a time and travel charge before waiting at a vehicle or asking a tenant to meet you.</p><p>Parked along South Broadway? Check whether you can see your working key inside the car. If so, ask for a <a href="@ROOT@car-lockout-tyler-tx/">car unlock</a>. If you have no working key, check <a href="@ROOT@car-key-replacement-tyler-tx/">replacement key and fob availability</a> before booking entry alone.')
+  details+=article('Moving into a Tyler rental or taking over a shop?',
+   'For a <a href="@ROOT@lock-rekeying-tyler-tx/">rental rekey</a>, arrange permission with the owner or manager. Walk from the driveway to the back entrance and count each keyed lock, including the garage entry and any workshop. Ask for the price per cylinder and the number of copies included.</p><p>For a <a href="@ROOT@storefront-door-locks-tyler-tx/">storefront on Loop 323</a>, check whether the key turns with the door open. If it binds only when closed, describe where the door rubs. Ask whether the estimate covers adjusting the door or just changing the lock, and what a second trip for parts would cost.')
+  faq.insert(0,(q1,a1))
+ if c=='San Antonio':
+  title='Locksmith in San Antonio, TX | Lockouts, Keys & Rekeys'
+  intro='Locked out in San Antonio? Call a mobile locksmith for car or house entry, lost key replacement or rekeying. Ask for the arrival window and total trip cost.'
+  first=answer('Can’t find your keys after using valet parking in San Antonio?',
+   'At a River Walk hotel, start with the valet desk. Ask where the car is parked and whether the attendant still has your key. If the working key is locked inside, request a <a href="@ROOT@car-lockout-san-antonio-tx/">car unlock</a> and give the garage entrance, floor and space number.</p><p>If nobody has a working key, ask for a <a href="@ROOT@car-key-replacement-san-antonio-tx/">San Antonio car key replacement</a>. Give the year, make, model and ignition type. Confirm whether the price includes access to the vehicle, the new key and any programming needed to start it.')
+  details+=article('Locked out of your car on the UTSA campus?',
+   '<a href="https://www.utsa.edu/publicsafety/community-resources/community-services/motorist-assistance.html">UTSA Motorist Assistance</a> offers students, faculty and staff free help with some vehicle unlocks and battery jumps. Check eligibility with campus staff first. If your key is missing, check whether someone can bring a spare to your lot before ordering a new one.')
+  details+=article('What if the house key was on the same ring?',
+   'For a <a href="@ROOT@house-lockout-san-antonio-tx/">house or apartment lockout</a>, arrange for an authorized resident to meet the technician and ask what proof is needed if your ID is inside. If you rent, check the property manager’s lockout procedure.</p><p>For a home with a detached casita, decide whether the gate, main house and guest entrance should share a key. Ask for a separate <a href="@ROOT@lock-rekeying-san-antonio-tx/">rekey quote</a> for each lock the missing key opened.')
+  faq.insert(0,(q1,a1))
  if c=='Dallas':
   title='Locksmith in Dallas, TX | Car Keys, Lockouts & Rekeying'
   intro='Need a mobile locksmith in Dallas? Call for a car or apartment lockout, a replacement key or an office rekey. Ask for the trip fee and arrival window.'
@@ -128,7 +145,6 @@ for c,p,a,s in C:
   faq.insert(0,(q1,a1))
   details+=article('When a key problem looks like a dead battery', 'On a Denton call, our technician made a replacement key for a 2020 Chevrolet Traverse and jump-started its dead battery. If the dashboard lights up but the car cannot detect the fob, see the <a href="@ROOT@chevy-traverse-key-replacement/">Traverse remote checks</a>.</p><p>Parked at UNT with a dead vehicle battery? The university lists jump-starts through its <a href="https://transportation.unt.edu/guests.html">Motorist Assistance program</a> when staff are available. For a lost key, tell us the lot number, nearest vehicle entrance and whether you have a working spare.')
  page(city(c),title,'Locksmith in '+c+', TX',intro,first+choices+details+cards,faq,area=c)
- if c in ('Denton','Aubrey','El Paso','Fort Worth','Dallas'): P[city(c)]['description']=intro
 for idx,(n,d,p,q,a,w) in enumerate(S):
  i,j,g,*_=next(x for x in groups if x[0]<=idx<x[1])
  issue,advice,price,target=guides[idx]
@@ -146,6 +162,18 @@ for idx,(n,d,p,q,a,w) in enumerate(S):
   'broken-key-extraction':[vehicles.repair],
   'car-key-cutting':[vehicles.repair],
  }.get(slug(n))
+ if n=='Car key replacement':
+  intro='Lost your only car key or need a spare? Call for mobile car key replacement, chip keys and smart fobs. Check vehicle support and costs before arranging a tow.'
+  options=article('Which replacement should I ask for?',
+   '<strong>No working key.</strong> Tell us if the vehicle is locked and whether it uses a metal key or a start button. Ask for a price to get inside and drive away. Have ID and proof of ownership ready.</p><p><strong>One working key.</strong> Ask for a spare while you can still start the car. Bring the working key so the technician can check it against the new one. Ask whether <a href="@ROOT@car-key-cutting/">cutting the blade</a> and programming the chip are both included.</p><p><strong>Broken remote, car still starts.</strong> If only the case or buttons failed, check <a href="@ROOT@car-key-repair/">repair options</a> before paying for another fob. If neither key works, tell us what the dashboard shows.')
+  quote=article('What affects the quote?',
+   '<strong>Comparing a mobile locksmith with a dealer?</strong> Ask both providers for the same result. For a push-button car, that might mean one remote that locks, unlocks and starts the vehicle, plus a cut emergency blade. Check whether the dealer needs the car on site and whether you would pay for towing. For mobile service, include travel, entry and any after-hours fee.</p><p>Ask what you would owe if a remote you supply cannot be programmed. If a key was stolen, ask separately about removing its electronic access and whether its blade could still open the door.')
+  region=article('Where should I book the visit?',
+   'Choose the city where the car is parked. Call ahead for regional scheduling in Tyler and El Paso. If a relative is arranging the visit, confirm who can authorize the work and meet the technician with the vehicle.')
+  page(slug(n),'Car key replacement in Texas | Lost keys & smart fobs','Mobile car key replacement',intro,
+       answer(*answers[n])+options+quote+region+locations+vehicles.references(related_keys,links)+related,
+       [('How do I check the new key before the technician leaves?', 'Test each key separately with the other remotes out of range. Check the door, engine start, remote buttons and emergency blade if supplied. Try your old spare again before leaving.')],kind=n)
+  continue
  if related_keys: guide+=vehicles.references(related_keys,links)
  page(slug(n),n+' in Texas',n,p,guide+related+locations,[(q,a)],kind=n)
 for c in markets:
@@ -154,6 +182,10 @@ for c in markets:
   intro,body,faq=render(c,n,answer,links,article,slug,city)
   title=n+' in '+c+', TX'
   heading=title
+  if c=='Tyler' and n=='Car key replacement':
+   title='Car Key Replacement in Tyler, TX | Lost Keys & Fobs'
+   faq.insert(0,('Can I arrange service for a family member’s vehicle?',
+    'Yes, you can place the call. If the registered owner cannot be there, ask which documents and authorization are needed before booking an East Texas visit. Confirm who will meet the technician and test the new key.'))
   if c=='Dallas' and n=='Commercial locksmith':
    title='Commercial Locksmith Dallas | Office & Storefront Locks'
    faq.insert(0,('Will rekeying fix a storefront door that won’t latch?',
