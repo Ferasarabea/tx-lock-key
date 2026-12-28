@@ -198,9 +198,25 @@ for c in markets:
     'Ask for the total for a tested, working key. A cut blade may open the door while the car still needs a programmed <a href="@ROOT@transponder-keys/">transponder chip</a>. For a push-button start, ask whether the price covers the remote, <a href="@ROOT@key-fob-programming/">pairing it with the car</a> and cutting the emergency blade.'))
   if c=='Denton' and n=='Car key replacement':
    title='Car Key Replacement in Denton, TX | Lost Keys & Fobs'
-   intro='Lost your only key in Denton? Call for mobile car key replacement, transponder cutting or key fob programming. Check availability before paying for a tow.'
+   intro='Lost your car key in Denton, TX? Get a mobile quote for vehicle entry, a cut key or replacement fob, and programming. Check availability before towing.'
    body=body.replace('A new key alone can leave you stranded.', 'A new key alone can leave you stranded. <a href="@ROOT@chevy-traverse-key-replacement/">See how to check a Traverse remote warning.</a>')
-   body=body.replace('<section class="visit">', article('Spare key, damaged remote or all keys lost?', 'With a working spare, ask about on-site cutting and programming while the car is accessible. If the engine still starts and only the case or buttons failed, compare <a href="@ROOT@car-key-repair/">car key repair options</a> first. If you have no working key, tell us whether the car is locked and if a missing key also needs to be removed from its authorized set.')+'<section class="visit">')
+   choices=article('Which car key service should I ask for?',
+    '<strong>Every key is missing.</strong> Tell us whether the car is locked and give us the year, make, model and ignition type. Ask if the quote includes entry, cutting an emergency blade if needed, programming and testing the key so you can drive away.</p><p>'
+    '<strong>The car still starts with a spare.</strong> If the damaged key has a broken case or buttons, check <a href="@ROOT@car-key-repair/">repair options</a>. If you have a replacement remote, check <a href="@ROOT@key-fob-programming-denton-tx/">Denton fob compatibility and programming</a> before buying another one.')
+   transit=article('Left your car keys on a DCTA bus or A-train?',
+    'Check <a href="https://www.dcta.net/passenger-resources/lost-and-found">DCTA Lost and Found</a> before ordering a key. Have a description of the key and keychain ready. If you need a replacement before the keys turn up, tell us where the car is actually parked and whether someone can meet the technician there with ID and proof of ownership.')
+   body=body.replace('<section class="visit">',choices+transit+'<section class="visit">')
+   faq.append(('What if I find the missing key after getting a replacement?',
+    'Ask during the visit whether the old key can still start the car. If it was removed from the vehicle’s registered keys, it may need to be programmed again. A matching metal blade may still open a mechanical door lock.'))
+  if c=='Denton' and n=='Key fob programming':
+   title='Key Fob Programming in Denton, TX | Spare & Replacement'
+   intro='Need a replacement key fob in Denton, TX? Call with your vehicle and remote details to check compatibility, on-site programming and what the quote covers.'
+   body=body.replace('<section class="visit">', article('Does my fob need programming, repair or replacement?',
+    '<strong>The spare works and the main fob does not.</strong> Describe exactly what fails. A cracked case or damaged buttons may be a <a href="@ROOT@car-key-repair/">repair</a>. If a replacement fob is already in hand, ask us to check it against the vehicle before booking.</p><p>'
+    '<strong>The buttons work but the car will not start.</strong> Tell us what the dash says and whether the spare starts the engine. Ask for a diagnosis before ordering a remote.</p><p>'
+    '<strong>No working key remains.</strong> Ask about <a href="@ROOT@car-key-replacement-denton-tx/">lost car key replacement in Denton</a>. Say whether you also need the car opened or a backup blade cut.')+'<section class="visit">')
+   faq.append(('Can I keep using my other remotes after the appointment?',
+    'Bring the keys and remotes you want to keep using. Ask which must be present for your vehicle, then test each one separately for door buttons and engine start before the appointment ends.'))
   if n=='Key fob programming':
    body+=vehicles.references([vehicles.ford,vehicles.chevy],links)
   if n=='Automotive locksmith':
