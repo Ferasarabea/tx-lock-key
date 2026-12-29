@@ -217,6 +217,15 @@ for c in markets:
     '<strong>No working key remains.</strong> Ask about <a href="@ROOT@car-key-replacement-denton-tx/">lost car key replacement in Denton</a>. Say whether you also need the car opened or a backup blade cut.')+'<section class="visit">')
    faq.append(('Can I keep using my other remotes after the appointment?',
     'Bring the keys and remotes you want to keep using. Ask which must be present for your vehicle, then test each one separately for door buttons and engine start before the appointment ends.'))
+  if c=='El Paso' and n=='Key fob programming':
+   title='Key fob programming in El Paso, TX | Replacement Fobs'
+   intro='Need key fob programming in El Paso, TX? Call ahead for a spare or replacement fob. Confirm vehicle compatibility, the full quote and a Mountain Time visit.'
+   quote=article('What should a replacement fob quote include?',
+    'Ask for a total that lists the visit, the remote, programming and cutting the backup blade if your fob has one. If you already bought a remote, have its part number, whether it is new or used, and your vehicle’s year, make, model and ignition type ready. Ask what the visit would cost if the remote turns out to be incompatible, and keep the seller’s return policy handy.</p><p>'
+    'If the vehicle still starts with a spare and the old fob has a cracked case or worn buttons, check <a href="@ROOT@car-key-repair/">key fob repair</a>. If every key is missing, ask for <a href="@ROOT@car-key-replacement-el-paso-tx/">lost car key replacement in El Paso</a> and say whether the vehicle also needs to be opened.')
+   airport=article('Is your vehicle parked at El Paso International Airport?',
+    'For a missing fob, check the airport’s <a href="https://www.elpasointernationalairport.com/contact/contact-information">Lost and Found contact</a>. If you need a replacement, confirm where the car is parked using the <a href="https://www.elpasointernationalairport.com/parking-and-transportation/parking/parking-overview">airport parking guide</a>. Give dispatch the lot name and row and check with parking staff about technician access before booking a regional visit.')
+   body=body.replace('<section class="visit">',quote+airport+'<section class="visit">')
   if n=='Key fob programming':
    body+=vehicles.references([vehicles.ford,vehicles.chevy],links)
   if n=='Automotive locksmith':
