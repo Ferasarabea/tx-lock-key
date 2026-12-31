@@ -192,6 +192,9 @@ for c in markets:
     'Yes, you can place the call. If the registered owner cannot be there, ask which documents and authorization are needed before booking an East Texas visit. Confirm who will meet the technician and test the new key.'))
   if c=='Dallas' and n=='Commercial locksmith':
    title='Commercial Locksmith Dallas | Office & Storefront Locks'
+   intro='Need a business locksmith in Dallas, TX? Call about office lockouts, tenant rekeys or storefront lock repair. Ask for a quote by door and an arrival window.'
+   body+=article('Can the business reopen while a door repair needs a part?',
+    'Tell dispatch whether the door locks from outside, latches on its own and opens freely from inside. Give your opening or closing deadline and identify who can approve the work on site. For a street-facing storefront, say if a separate staffed entrance is available and ask what can be repaired during the first visit.</p><p>Ask for the first visit, any temporary securing work, and any return trip for parts to be listed separately on the quote. If an exit sticks or fails to release, flag it to the building manager immediately and request a <a href="@ROOT@panic-bar-repair/">panic bar assessment</a>.</p><p>Before reopening, have the manager and technician test the affected doors together. Check the keys employees will use on the next shift and any building master key management has authorized. Record which doors still need work so the next shift knows what to expect.')
    faq.insert(0,('Will rekeying fix a storefront door that won’t latch?',
     'Rekeying changes which key operates the lock. If the bolt turns with the door open but binds when closed, ask for a <a href="@ROOT@storefront-door-locks/">storefront door assessment</a>. If the exit bar sticks or fails to release, mention that first and request <a href="@ROOT@panic-bar-repair/">panic bar service</a>.'))
   if c=='Fort Worth' and n=='Car key replacement':
