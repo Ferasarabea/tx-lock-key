@@ -188,6 +188,10 @@ for c in markets:
   heading=title
   if c=='Tyler' and n=='Car key replacement':
    title='Car Key Replacement in Tyler, TX | Lost Keys & Fobs'
+   body=body.replace('<section class="visit">',article('Do I need a car key battery or a replacement fob?',
+    '<strong>One fob only works close to the car.</strong> Try the spare from the same spot. If the spare works normally or the dash shows a low key-battery warning, check your owner’s manual for the correct battery and installation instructions before ordering a new remote. If the car starts and you only need a battery, a local parts counter may be simpler than booking a mobile visit. Ask whether it can check your specific fob.</p><p>'
+    '<strong>Both remotes fail and the dash stays dark.</strong> Tell us before booking. Weak or absent vehicle power may need attention before a replacement key can be tested. If the dash lights up but the car won’t recognize either key, note the exact warning and ask what needs checking before buying parts.</p><p>'
+    '<strong>The fob is missing or damaged.</strong> For a broken case or button, check <a href="@ROOT@car-key-repair/">car key repair options</a>. If no working key remains, call ahead with the vehicle year, make, model and location in Tyler. Ask whether a replacement and any programming can be done in the same visit.')+'<section class="visit">')
    faq.insert(0,('Can I arrange service for a family member’s vehicle?',
     'Yes, you can place the call. If the registered owner cannot be there, ask which documents and authorization are needed before booking an East Texas visit. Confirm who will meet the technician and test the new key.'))
   if c=='Dallas' and n=='Commercial locksmith':
